@@ -2,61 +2,137 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17111f"><title>Хто вкрав головну роль? — театральний детектив</title>
+<title>Таємниця зачиненого театру</title>
 <style>
-:root{--bg:#17111f;--panel:#241b2d;--panel2:#30243a;--gold:#e7bd73;--cream:#fff4df;--muted:#c4b6c9;--pink:#d987a8;--line:#493650}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#50304d 0,transparent 55%),var(--bg);color:var(--cream);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;font-weight:750;background:var(--gold);color:#251829;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.08)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:3px}.secondary{background:var(--panel2);color:var(--cream);border:1px solid var(--line)}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
-.wrap{width:min(960px,92vw);margin:auto;padding:28px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}.brand{letter-spacing:.16em;text-transform:uppercase}.mark{color:var(--gold)}.hero{text-align:center;padding:54px 0 34px}.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(2.6rem,8vw,5.5rem);line-height:.98;margin:16px auto;max-width:780px}.hero h1 span{color:var(--gold);font-style:italic}.lead{max-width:620px;margin:18px auto;color:var(--muted);font-size:1.08rem}.curtain{height:7px;width:120px;margin:25px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:9px}
-.panel{background:linear-gradient(145deg,#2a2032,#211926);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 60px #0004}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.field{display:grid;gap:7px;color:var(--muted);font-size:.9rem}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#17111f;color:var(--cream)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.center{text-align:center}.hidden{display:none!important}.section-title{font:clamp(1.8rem,5vw,2.7rem) Georgia,serif;margin:8px 0 12px}.muted{color:var(--muted)}.progress{height:7px;background:#493650;border-radius:9px;overflow:hidden;margin:20px 0}.progress>i{display:block;height:100%;background:var(--gold);transition:width .3s}.tag{display:inline-block;border:1px solid #795a69;color:var(--gold);padding:5px 10px;border-radius:99px;font-size:.78rem;letter-spacing:.06em}.clue{background:#1b1421;border:1px solid var(--line);border-left:4px solid var(--gold);padding:16px;border-radius:12px;margin:12px 0}.clue b{color:var(--gold)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}.role{background:var(--panel2);border:1px solid var(--line);border-radius:15px;padding:18px}.role h3{margin:0 0 5px;color:var(--gold)}.role p{margin:6px 0;color:var(--muted)}.role .secret{color:var(--cream);font-style:italic}.stepnav{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:22px 0}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.choice{padding:16px;text-align:left;background:#1b1421;border:1px solid var(--line);color:var(--cream);border-radius:13px}.choice.selected{border:2px solid var(--gold);background:#38293b}.choice small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.scoreline{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#897a91;font-size:.8rem;margin-top:35px}
-@media(max-width:560px){.hero{padding:38px 0 24px}.top{align-items:flex-start}.stepnav{align-items:stretch;flex-direction:column}.stepnav button{width:100%}}
+:root{--gold:#f2c66d;--ink:#160f20;--panel:#261b2d;--muted:#c9b9c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39243b,#120d19 70%);color:#fff5df;font:16px system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#e7c77d;letter-spacing:.12em;font-size:13px}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 28px}.hero{text-align:center;margin:12px auto 18px}.eyebrow{color:var(--gold);letter-spacing:.22em;font-weight:800;font-size:12px}.hero h1{font: bold clamp(34px,6vw,62px)/1.05 Georgia,serif;margin:12px 0}.hero p{color:#d7c8d7;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}.gamebox,.side{background:#241b2bd9;border:1px solid #59445b;border-radius:18px;padding:14px;box-shadow:0 18px 50px #0005}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#211627;image-rendering:pixelated;outline:1px solid #785c66}
+.hud{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:10px 2px;color:#e6d7e6;font-size:13px}.pill{background:#392a3e;padding:7px 11px;border-radius:20px}.pill b{color:var(--gold)}
+.side h2{font:26px Georgia,serif;margin:4px 0 12px}.side p,.side li{color:#d4c5d6;font-size:14px;line-height:1.5}.side ul{padding-left:19px}.quest{padding:10px;border-radius:10px;background:#382a3e;margin:8px 0}.quest.done{border:1px solid #a8b879;color:#d8edb2}.quest.active{border:1px solid var(--gold)}button{border:0;border-radius:11px;padding:11px 15px;background:var(--gold);color:#24172a;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#48364d;color:#fff0d8;border:1px solid #6b536f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dialog{margin-top:12px;min-height:76px;padding:13px 15px;background:#342638;border:1px solid #614d61;border-radius:12px;color:#f2e6d7;line-height:1.5}.dialog strong{color:var(--gold)}.mobile{display:none;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;margin-top:12px}.mobile button{padding:10px 0;font-size:18px}.mobile button:nth-child(1){grid-column:2}.mobile button:nth-child(2){grid-column:1;grid-row:2}.mobile button:nth-child(3){grid-column:2;grid-row:2}.mobile button:nth-child(4){grid-column:3;grid-row:2}
+.overlay{position:fixed;inset:0;background:#100b18eF;display:grid;place-items:center;padding:20px;z-index:5}.modal{max-width:580px;background:#2b2032;border:1px solid #80617b;border-radius:20px;padding:28px;text-align:center;box-shadow:0 25px 90px #0009}.modal h2{font:36px Georgia,serif;margin:10px 0;color:var(--gold)}.modal p{color:#e1d3df;line-height:1.6}.modal .small{font-size:13px;color:#bcaebd}.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h2{grid-column:1/-1}.mobile{display:grid}}
+@media(max-width:540px){header{font-size:10px}.side{display:block}.gamebox{padding:8px}.hero p{font-size:14px}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand">✦ <span class="mark">Театр</span> / інтерактивна гра</div><div>Детективна пригода · 25–40 хв</div></header>
-<section id="intro">
-<div class="hero"><div class="eyebrow">Загадка за кулісами</div><h1>Хто вкрав<br><span>головну роль?</span></h1><div class="curtain"></div><p class="lead">Прем’єра за годину, сценарій зник, а кожен у театрі щось приховує. Зберіть докази, допитайте трупу й урятуйте виставу!</p></div>
-<div class="panel"><h2 class="section-title">Підготуємо виставу</h2><p class="muted">Ведіть гру з одного екрана. Ведучий читає підказки вголос, а команди радяться між собою.</p>
-<div class="grid"><label class="field">Назва команди / групи<input id="groupName" value="Театральні детективи" maxlength="35"></label><label class="field">Кількість команд<select id="teamCount"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
-<div class="actions"><button id="start">Підняти завісу →</button><button class="secondary" id="how">Як грати?</button></div>
-<div id="howto" class="clue hidden"><b>Правила:</b> розподіліть команди. Прочитайте вступ і картки персонажів. На кожному етапі відкривайте підказки, обговорюйте їх і занотовуйте версії. У фіналі кожна команда обирає підозрюваного та пояснює мотив. Ведучий відкриває розв’язку.</div>
-</div></section>
-<section id="game" class="hidden">
-<div class="top"><span id="chapter" class="tag">АКТ I</span><span id="stepText">Вступ</span></div><div class="progress"><i id="bar" style="width:20%"></i></div>
-<div class="panel"><div id="content"></div><div class="stepnav"><button id="back" class="secondary">← Назад</button><button id="next">Далі →</button></div></div>
+<body>
+<header><span>✦ ТЕАТРАЛЬНА ПРИГОДА</span><span>ГРА-ДЕТЕКТИВ · 1 ГРАВЕЦЬ</span></header>
+<main>
+<section class="hero"><div class="eyebrow">ІНТЕРАКТИВНА ІСТОРІЯ</div><h1>Таємниця зачиненого театру</h1><p>Досліди старий театр, знайди зниклу акторку та відкрий секрет останньої вистави.</p></section>
+<div class="layout">
+<section class="gamebox">
+<canvas id="world" width="960" height="540" aria-label="Ігрове поле"></canvas>
+<div class="hud"><span class="pill">📍 <b id="place">Фоє</b></span><span class="pill">🎒 Знайдено: <b id="count">0/4</b></span><span class="pill">⭐ Підказки: <b id="clues">0</b></span></div>
+<div class="dialog" id="dialog"><strong>Директор театру:</strong> «Нарешті ти прийшов! Акторка Марта зникла, а двері сцени замкнені. Допоможи нам!»</div>
+<div class="actions"><button id="interact">Взаємодіяти (E)</button><button class="secondary" id="restart">Почати спочатку</button></div>
+<div class="mobile" aria-label="Керування для сенсорного екрана"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
 </section>
-<section id="end" class="hidden"><div class="hero"><div class="eyebrow">Завіса опускається</div><h1>Браво, <span>детективи!</span></h1><p class="lead">Ви розкрили таємницю театру. А тепер — час для оплесків і власного фіналу.</p></div><div class="panel"><h2 class="section-title">Післямова</h2><p>Запропонуйте кожній команді за 2 хвилини придумати й зіграти коротку сцену: як театр урятував прем’єру після зникнення сценарію.</p><div id="finalScores"></div><div class="actions"><button id="restart">Зіграти ще раз ↻</button><button class="secondary" onclick="window.print()">Роздрукувати підсумок</button></div></div></section>
-<footer>Створено для гри наживо · Не потрібні реєстрація чи інтернет після завантаження</footer>
+<aside class="side"><h2>Щоденник слідчого</h2><div><p id="objective">Завдання: оглянь фоє та поговори з директором.</p><div class="quest active" id="q1">○ Знайти загублений ключ</div><div class="quest" id="q2">○ Зібрати 4 докази</div><div class="quest" id="q3">○ Відкрити двері сцени</div><div class="quest" id="q4">○ Знайти Марту</div></div><div><p><b style="color:var(--gold)">Керування</b></p><ul><li>WASD або стрілки — рух</li><li>E або кнопка — взаємодія</li><li>Підійди до людей і предметів</li><li>Досліджуй двері та проходи</li></ul><p style="font-size:12px">Порада: уважно читай репліки персонажів — у них приховані підказки.</p></div></aside>
+</div>
 </main>
+<div class="overlay" id="intro"><div class="modal"><div class="eyebrow">ЗАВІСА ПІДНІМАЄТЬСЯ</div><h2>Таємниця зачиненого театру</h2><p>У театрі «Оріон» зникла головна акторка Марта. До прем’єри залишилася година, а хтось замкнув сцену зсередини. Ти — молодий помічник режисера. Досліди приміщення, поговори з працівниками та розкрий таємницю.</p><p><b>Керуй персонажем</b> клавішами WASD або стрілками. Підійди до предмета чи людини та натисни E.</p><button id="start">Почати пригоду →</button><p class="small">Гра зберігає прогрес лише під час відкритої сторінки.</p></div></div>
+<div class="overlay hidden" id="ending"><div class="modal"><div class="eyebrow">ФІНАЛЬНА СЦЕНА</div><h2>Таємницю розкрито!</h2><p id="endingText">Марта знайдена!</p><button id="again">Зіграти ще раз</button></div></div>
 <script>
-const characters=[
-{name:"Марко — режисер",role:"Керує постановкою й дуже нервує через прем’єру.",secret:"Ти сховав запасний примірник афіші, бо на ній була помилка. До сценарію не торкався.",alibi:"У момент зникнення перевіряв світло в залі."},
-{name:"Софія — головна акторка",role:"Мріяла про головну роль і знала сценарій напам’ять.",secret:"Ти посварилася з режисером через фінал, але не забирала сценарій.",alibi:"Репетирувала монолог за кулісами."},
-{name:"Данило — актор-дублер",role:"Має зіграти головну роль, якщо Софія захворіє.",secret:"Ти знайшов на столі записку й поклав її до кишені, бо подумав, що це твоя репліка.",alibi:"Допомагав костюмерці."},
-{name:"Ірина — костюмерка",role:"Відповідає за костюми й реквізит.",secret:"Ти позичила велику теку для ескізів і повернула її порожньою.",alibi:"Була в костюмерній."},
-{name:"Остап — сценограф",role:"Створив декорації та знає всі закутки сцени.",secret:"Ти пересунув ширму, за якою згодом знайшли сценарій, але не знав, що він там.",alibi:"Перевіряв декорації."}
-];
-const stages=[
-{chapter:"АКТ I",name:"Зникнення",title:"Прем’єра під загрозою",body:"За годину до прем’єри режисер Марко заходить до гримерки — і бачить, що головний сценарій зник. Двері не замкнені, вікно відчинене, а на столі лежить лише золота театральна маска. П’ятеро людей мали доступ до кімнати.",clues:[["Запис у журналі","О 16:10 сценарій ще лежав на столі. О 16:25 його вже не було."],["Свідчення","Приблизно о 16:20 хтось почув шелест паперу біля сцени."],["Деталь","На столі немає слідів поспіху. Зникла лише одна річ — сценарій."]],task:"Обговоріть: це була крадіжка, жарт чи спроба змінити виставу?"},
-{chapter:"АКТ II",name:"Свідчення",title:"У кожного є своя таємниця",body:"Час познайомитися з театральною трупою. Ведучий може роздати ролі учасникам або просто зачитати картки. Персонажі не зобов’язані одразу розповідати свої секрети — детективи мають ставити запитання!",clues:[],task:"Зіграйте короткий допит: кожна команда ставить персонажам по два запитання."},
-{chapter:"АКТ III",name:"Докази",title:"Те, що лишилося за лаштунками",body:"Ви оглянули сцену й знайшли три важливі зачіпки. Чи змінять вони вашу версію?",clues:[["Записка","«Не шукайте там, де всі дивляться. Фінал має бути несподіваним». Підпису немає."],["Сліди","На підлозі біля ширми — тонкий слід золотистого конфеті, такого самого, як у реквізиті сценографа."],["Знахідка","За ширмою лежить сценарій. Він цілий, а між сторінками — аркуш із новим фіналом."]],task:"Порівняйте докази. Хто міг залишити сценарій за ширмою і з якою метою?"},
-{chapter:"АКТ IV",name:"Версії",title:"Час винести вердикт",body:"Пора на нараду детективів. Кожна команда має обрати підозрюваного й підготувати коротке пояснення: хто перемістив сценарій, навіщо та які докази це підтверджують.",clues:[],task:"Оберіть одну версію. Після голосування ведучий відкриє справжню історію."}
-];
-let page=0,opened={},votes={},teamNames=[];
-const $=id=>document.getElementById(id);
-function show(id){$(id).classList.remove('hidden')}function hide(id){$(id).classList.add('hidden')}
-function begin(){const n=+$('teamCount').value;teamNames=Array.from({length:n},(_,i)=>'Команда '+(i+1));page=0;opened={};votes={};hide('intro');hide('end');show('game');render()}
-function render(){const s=stages[page];$('chapter').textContent=s.chapter;$('stepText').textContent=s.name;$('bar').style.width=((page+1)/5*100)+'%';$('back').disabled=page===0;$('back').style.opacity=page===0?'.35':'1';$('next').textContent=page===4?'Завершити гру':'Далі →';let h='<div class="eyebrow">'+s.chapter+'</div><h2 class="section-title">'+s.title+'</h2><p class="muted">'+s.body+'</p>';
-if(page===1){h+='<div class="cards">'+characters.map(c=>'<article class="role"><h3>'+c.name+'</h3><p>'+c.role+'</p><p><b>Алібі:</b> '+c.alibi+'</p><p class="secret"><b>Секрет для ролі:</b> '+c.secret+'</p></article>').join('')+'</div>'}
-if(s.clues.length){h+='<h3>Відкрийте докази по черзі</h3><div class="cards">'+s.clues.map((c,i)=>'<button class="choice '+(opened[page+'-'+i]?'selected':'')+'" data-clue="'+i+'">'+(opened[page+'-'+i]?'✓ ':'🔒 ')+'Доказ '+(i+1)+'<small>'+(opened[page+'-'+i]?'<b>'+c[0]+'</b><br>'+c[1]:'Натисніть, щоб відкрити')+'</small></button>').join('')+'</div>'}
-h+='<div class="clue"><b>Завдання командам</b><br>'+s.task+'</div>';
-if(page===3){h+='<h3>Кого підозрює кожна команда?</h3><div class="cards">'+teamNames.map((t,i)=>'<label class="field">'+t+'<select data-vote="'+i+'"><option value="">Оберіть персонажа</option>'+characters.map(c=>'<option '+(votes[i]===c.name?'selected':'')+'>'+c.name+'</option>').join('')+'</select></label>').join('')+'</div>'}
-if(page===4){h+='<div class="clue"><b>Розв’язка — відкривайте після голосування!</b><br>Насправді сценарій сховав Остап, сценограф. Він знайшов у старому примірнику нотатки режисера про альтернативний фінал і вирішив зробити сюрприз: хотів, щоб трупа зіграла нову кінцівку. Він залишив сценарій за ширмою, а записка була підказкою для пошуку. Це був невдалий театральний жарт, а не справжня крадіжка.</div><p class="muted">Чому докази вказували на Остапа? Конфеті біля ширми пов’язувало знахідку зі сценою, а він сам пересував ширму. Але вирішальним доказом стало те, що сценарій не зник із театру — його навмисно сховали неподалік.</p><h3>Результати голосування</h3>'+teamNames.map((t,i)=>'<div class="scoreline"><span>'+t+'</span><b>'+(votes[i]||'Не обрали')+'</b></div>').join('')}
-$('content').innerHTML=h;
-document.querySelectorAll('[data-clue]').forEach(b=>b.addEventListener('click',()=>{opened[page+'-'+b.dataset.clue]=true;render()}));
-document.querySelectorAll('[data-vote]').forEach(s=>s.addEventListener('change',()=>{votes[s.dataset.vote]=s.value}));
+(()=>{
+const c=document.getElementById('world'),ctx=c.getContext('2d'),W=960,H=540;
+const ui={dialog:document.getElementById('dialog'),place:document.getElementById('place'),count:document.getElementById('count'),clues:document.getElementById('clues'),objective:document.getElementById('objective')};
+let room='foyer',player={x:470,y:390,r:16,speed:3.1},keys={},items=[],got=new Set(),clues=0,doorOpen=false,finished=false,near=null,frame=0;
+const rooms={
+foyer:{name:'Фоє',floor:'#463348',wall:'#6b4b63',title:'ФОЄ ТЕАТРУ',objects:[
+{x:190,y:180,w:100,h:60,type:'desk',label:'Стійка адміністратора'},
+{x:760,y:180,w:90,h:65,type:'plant',label:'Велика пальма'},
+{x:480,y:120,w:90,h:50,type:'door',label:'Двері до коридору',to:'hall'},
+{x:250,y:330,w:28,h:28,type:'person',label:'Директор',talk:'Директор: «Марта мала зустрітися зі мною перед виставою. Я знайшов біля її гримерки старий ключ. Він міг упасти за кулісами…»'},
+{x:700,y:370,w:25,h:25,type:'item',id:'ticket',label:'Зім’ятий квиток',talk:'На квитку написано: «Не йди за світлом. Шукай там, де зберігають голоси».',take:true}
+]},
+hall:{name:'Коридор',floor:'#344050',wall:'#53647a',title:'ЗАКУЛІСНИЙ КОРИДОР',objects:[
+{x:480,y:100,w:100,h:48,type:'door',label:'Повернутися у фоє',to:'foyer'},
+{x:190,y:240,w:80,h:45,type:'door',label:'Гримерка',to:'dressing'},
+{x:760,y:240,w:80,h:45,type:'door',label:'Сцена',to:'stage'},
+{x:475,y:340,w:28,h:28,type:'person',label:'Освітлювач',talk:'Освітлювач: «Я бачив, як хтось ішов до старої костюмерної. І ще: Марта завжди залишала нотатки біля дзеркала».',once:'light'},
+{x:700,y:420,w:26,h:26,type:'item',id:'feather',label:'Синє перо',talk:'Синє перо з костюма головного персонажа. Воно пахне димом.',take:true}
+]},
+dressing:{name:'Гримерка',floor:'#4a3540',wall:'#80566a',title:'ГРИМЕРКА МАРТИ',objects:[
+{x:480,y:100,w:100,h:48,type:'door',label:'Вийти в коридор',to:'hall'},
+{x:250,y:240,w:100,h:55,type:'desk',label:'Туалетний столик'},
+{x:740,y:260,w:28,h:28,type:'item',id:'note',label:'Записка за дзеркалом',talk:'Записка Марти: «Якщо мене шукають, нехай згадають нашу першу виставу. Відповідь там, де час зупинився».',take:true},
+{x:250,y:390,w:28,h:28,type:'item',id:'key',label:'Старий латунний ключ',talk:'Ти знайшов ключ із биркою «Костюмерна».',take:true}
+]},
+stage:{name:'Сцена',floor:'#542b36',wall:'#8b3e4b',title:'ГОЛОВНА СЦЕНА',objects:[
+{x:480,y:100,w:100,h:48,type:'door',label:'Повернутися в коридор',to:'hall'},
+{x:220,y:250,w:95,h:65,type:'curtain',label:'Важка завіса'},
+{x:740,y:250,w:95,h:65,type:'curtain',label:'Бічна завіса'},
+{x:480,y:360,w:28,h:28,type:'item',id:'watch',label:'Зупинений кишеньковий годинник',talk:'Годинник зупинився на 7:15 — час першої вистави Марти. На кришці вигравірувано: «Костюмерна».',take:true},
+{x:730,y:420,w:28,h:28,type:'person',label:'Суфлер',talk:'Суфлер: «Марта не зникла через небезпеку. Вона хотіла, щоб хтось знайшов її таємну виставу. Але без ключа туди не потрапити».',once:'prompter'}
+]},
+costume:{name:'Костюмерна',floor:'#45402d',wall:'#776b43',title:'СТАРА КОСТЮМЕРНА',objects:[
+{x:480,y:100,w:100,h:48,type:'door',label:'Вийти на сцену',to:'stage'},
+{x:260,y:260,w:28,h:28,type:'person',label:'Марта',talk:'Марта: «Ти мене знайшов! Я готувала сюрприз — таємну виставу для всіх працівників. Я сховалася тут, щоб перевірити, чи театр ще вміє дивувати. Допоможеш мені повернутися на сцену?»',once:'marta'}
+]}
+};
+function say(html){ui.dialog.innerHTML=html}
+function loadRoom(name){room=name;player.x=480;player.y=445;near=null;ui.place.textContent=rooms[room].name;say('<strong>'+rooms[room].title+':</strong> Ти увійшов до нової локації. Оглянь усе навколо.')}
+function draw(){
+const r=rooms[room];ctx.fillStyle=r.floor;ctx.fillRect(0,0,W,H);
+ctx.fillStyle=r.wall;ctx.fillRect(0,0,W,70);ctx.fillRect(0,0,24,H);ctx.fillRect(W-24,0,24,H);ctx.fillRect(0,H-24,W,24);
+for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff08':'#0000000b';ctx.fillRect(30+i*94,75,2,440)}
+ctx.textAlign='center';ctx.fillStyle='#f5d28b';ctx.font='bold 20px Georgia';ctx.fillText(r.title,W/2,43);
+ctx.fillStyle='#ffffff22';ctx.fillRect(420,70,120,10);
+near=null;let best=60;
+for(const o of r.objects){
+const d=Math.hypot(player.x-o.x,player.y-o.y);if(d<best){best=d;near=o}
+if(o.type==='door'){ctx.fillStyle=(o.to==='stage'&&!doorOpen)?'#6c2736':'#704d50';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#d5ad6c';ctx.lineWidth=4;ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#f6d68c';ctx.beginPath();ctx.arc(o.x+o.w/2-13,o.y,4,0,7);ctx.fill();if(o.to==='stage'&&!doorOpen){ctx.fillStyle='#fff1d4';ctx.font='12px system-ui';ctx.fillText('ЗАМКНЕНО',o.x,o.y+5)}}
+else if(o.type==='desk'){ctx.fillStyle='#76523d';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#c89d67';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,8)}
+else if(o.type==='plant'){ctx.fillStyle='#73503b';ctx.fillRect(o.x-10,o.y,20,32);ctx.fillStyle='#47734e';for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(o.x+Math.cos(k)*20,o.y-12+Math.sin(k)*13,14,8,k,0,7);ctx.fill()}}
+else if(o.type==='curtain'){ctx.fillStyle='#9b4052';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#e6b66e';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
+else if(o.type==='person'){ctx.fillStyle='#f0c58d';ctx.beginPath();ctx.arc(o.x,o.y-13,10,0,7);ctx.fill();ctx.fillStyle=o.label==='Марта'?'#9c6baf':'#536d91';ctx.fillRect(o.x-11,o.y-3,22,27);ctx.fillStyle='#fff0dc';ctx.font='13px system-ui';ctx.fillText(o.label,o.x,o.y+39)}
+else if(o.type==='item'&&!got.has(o.id)){ctx.fillStyle=o.id==='key'?'#f2c66d':o.id==='feather'?'#79a8d2':'#d6c1a0';ctx.beginPath();ctx.arc(o.x,o.y,12+Math.sin(frame/10)*2,0,7);ctx.fill();ctx.fillStyle='#261a2b';ctx.font='bold 13px system-ui';ctx.fillText(o.id==='key'?'⚿':o.id==='feather'?'✦':o.id==='watch'?'◷':'✉',o.x,o.y+5)}
 }
-$('start').onclick=begin;$('how').onclick=()=>$('howto').classList.toggle('hidden');$('back').onclick=()=>{if(page>0){page--;render()}};
-$('next').onclick=()=>{if(page<4){page++;render()}else{hide('game');show('end');$('finalScores').innerHTML=teamNames.map((t,i)=>'<div class="scoreline"><span>'+t+'</span><b>'+(votes[i]||'Без версії')+'</b></div>').join('')}};
-$('restart').onclick=()=>{hide('end');show('intro')};
-</script></body></html>
+ctx.fillStyle='#1a101c';ctx.beginPath();ctx.ellipse(player.x,player.y+14,14,6,0,0,7);ctx.fill();
+ctx.fillStyle='#f3c99b';ctx.beginPath();ctx.arc(player.x,player.y-7,10,0,7);ctx.fill();
+ctx.fillStyle='#496d83';ctx.fillRect(player.x-10,player.y+3,20,21);
+ctx.fillStyle='#e8d6bf';ctx.fillRect(player.x-9,player.y+21,7,9);ctx.fillRect(player.x+2,player.y+21,7,9);
+if(near){ctx.fillStyle='#fff2ce';ctx.font='bold 16px system-ui';ctx.fillText('E · '+near.label,player.x,player.y-34)}
+frame++;requestAnimationFrame(draw)
+}
+function interact(){
+if(!near)return;
+const o=near;
+if(o.type==='door'){
+if(o.to==='stage'&&!doorOpen){if(!got.has('key')){say('<strong>Двері замкнені.</strong> Потрібен старий ключ. Шукай його в гримерці.');return}doorOpen=true;say('<strong>Клац!</strong> Ключ повернувся в замку. Двері сцени відчинилися.')}
+loadRoom(o.to);return
+}
+if(o.type==='item'){
+if(o.take&&!got.has(o.id)){got.add(o.id);clues++;ui.count.textContent=got.size+'/4';ui.clues.textContent=clues;say('<strong>Знайдено доказ!</strong> '+o.talk);updateQuests()}else say('<strong>'+o.label+':</strong> '+o.talk);return
+}
+if(o.type==='person'){
+if(o.once==='marta'&&got.size>=4){say('<strong>'+o.talk+'</strong>');finished=true;document.getElementById('endingText').textContent='Марта розповіла, що готувала таємну виставу-сюрприз. Ти зібрав докази, знайшов її та допоміг повернутися на сцену. Театр знову ожив!';document.getElementById('ending').classList.remove('hidden');return}
+if(o.once==='marta'&&got.size<4){say('<strong>Марта:</strong> «Ти майже розкрив таємницю! Збери всі чотири докази, щоб зрозуміти, що сталося»');return}
+say('<strong>'+o.talk+'</strong>');if(o.once&&!got.has(o.once)){got.add(o.once);clues++;ui.clues.textContent=clues}return
+}
+say('<strong>'+o.label+':</strong> Тут поки нічого важливого.')
+}
+function updateQuests(){
+const all=got.size>=4;
+document.getElementById('q1').className='quest '+(got.has('key')?'done':'active');document.getElementById('q1').textContent=(got.has('key')?'✓':'○')+' Знайти загублений ключ';
+document.getElementById('q2').className='quest '+(all?'done':'active');document.getElementById('q2').textContent=(all?'✓':'○')+' Зібрати 4 докази';
+document.getElementById('q3').className='quest '+(doorOpen?'done':'');document.getElementById('q3').textContent=(doorOpen?'✓':'○')+' Відкрити двері сцени';
+document.getElementById('q4').className='quest '+(finished?'done':'');document.getElementById('q4').textContent=(finished?'✓':'○')+' Знайти Марту';
+ui.objective.textContent=all?'Завдання: пройди на сцену та знайди Марту.':'Завдання: досліджуй театр і збери докази ('+got.size+'/4).'
+}
+function reset(){room='foyer';player={x:470,y:390,r:16,speed:3.1};keys={};got=new Set();clues=0;doorOpen=false;finished=false;ui.count.textContent='0/4';ui.clues.textContent='0';ui.place.textContent='Фоє';updateQuests();say('<strong>Директор театру:</strong> «Нарешті ти прийшов! Акторка Марта зникла. Допоможи нам!»');document.getElementById('ending').classList.add('hidden');document.getElementById('intro').classList.remove('hidden')}
+function step(){
+let dx=0,dy=0;if(keys.ArrowUp||keys.w)dy--;if(keys.ArrowDown||keys.s)dy++;if(keys.ArrowLeft||keys.a)dx--;if(keys.ArrowRight||keys.d)dx++;
+if(dx||dy){let l=Math.hypot(dx,dy);player.x+=dx/l*player.speed;player.y+=dy/l*player.speed;player.x=Math.max(42,Math.min(W-42,player.x));player.y=Math.max(100,Math.min(H-42,player.y))}
+requestAnimationFrame(step)
+}
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key.toLowerCase()==='e')interact()});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('[data-dir]').forEach(b=>{const dir=b.dataset.dir, map={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};b.addEventListener('pointerdown',e=>{e.preventDefault();keys[map[dir]]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[map[dir]]=false))});
+document.getElementById('interact').onclick=interact;document.getElementById('restart').onclick=reset;document.getElementById('again').onclick=reset;document.getElementById('start').onclick=()=>document.getElementById('intro').classList.add('hidden');
+updateQuests();draw();step();
+})();
+</script>
+</body></html>
