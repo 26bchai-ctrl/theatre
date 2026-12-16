@@ -19,6 +19,23 @@ button.alt{box-shadow:0 3px 0 #d8d0c2}
 .mobile{padding:8px;border-radius:15px;background:#edf0e8}
 .mobile button{min-height:44px;box-shadow:0 3px 0 #cbd6ca;touch-action:none;user-select:none}
 @media(min-width:821px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:20px}.side{padding:20px}}
+
+/* Театральна атмосфера: оксамит, позолота й тепле світло */
+:root{--ink:#332b2b;--muted:#796b64;--paper:#eee4d5;--card:#fff9ef;--line:#c9ad83;--accent:#a34f50;--green:#536f61;--blue:#b28a55}
+body{background:radial-gradient(ellipse at 50% -12%,#fff2d4 0,transparent 35%),linear-gradient(135deg,#342b30,#59413d 48%,#28272b);color:#382d2c}
+header{color:#e6c99a}
+.hero small{color:#c99b5e}.hero h1{color:#f2dfbd;text-shadow:0 3px 0 #38272a,0 0 24px #d6a45a55}.hero p{color:#e0cbb1}
+.game,.side{background:linear-gradient(145deg,#fff9ed,#eee1ce);border:2px solid #b38b54;box-shadow:0 14px 38px #160f14a8,inset 0 0 0 4px #fff9ed}
+.canvashead{color:#795b48}.canvashead span:first-child{color:#8e4145}
+canvas{border:5px solid #6f343a;outline:2px solid #c49a5c;box-shadow:0 0 0 7px #3a292b,0 12px 28px #23171c99}
+.stat{background:#f4e8d5;border-color:#ddc9a9;color:#634c3e}
+.dialog{background:#f3e8d8;border-color:#d8c3a3;box-shadow:inset 4px 0 #a34f50;color:#59483e}.dialog b{color:#983f45}
+button{background:linear-gradient(#9f5555,#74383f);box-shadow:0 3px 0 #4f2930;color:#fff4df}
+button.alt{background:linear-gradient(#f7eddc,#e4d2b4);color:#604b3c;border:1px solid #c8ae82;box-shadow:0 3px 0 #c1a77e}
+.side h2{color:#823f43}.task{background:#f2e7d5;border:1px solid #dfc9a6;color:#654e40}.task.done{background:#e6eadb;color:#49644d}
+.side p,.side li{color:#78685b}
+.overlay{background:#1e151bd9}.modal{background:linear-gradient(145deg,#fff8e9,#ead9bd);border:3px double #b38b54}
+.mobile{background:#e8d9c4}
 </style></head><body>
 <header><span>✦ ІНТЕРАКТИВНА ПРИГОДА</span><span>ЩОДЕННИК ДОСЛІДНИКА · №07</span></header>
 <main><section class="hero"><small>ЗА ЛАШТУНКАМИ СТАРОЇ СЦЕНИ</small><h1>Таємниця старого театру</h1><p>Досліджуй театр, спілкуйся з трупою та віднови загублену п’єсу.</p></section>
@@ -105,6 +122,25 @@ for(let i=0;i<5;i++){g.fillStyle=['#b47f5f','#7f9b8d','#c6a36e'][i%3];g.fillRect
 lamp(450,150);bench(450,440);g.fillStyle='#e4c58a';g.beginPath();g.ellipse(450,265,85,48,0,0,7);g.fill();g.fillStyle='#5a4942';g.font='bold 18px Georgia';g.fillText('СЦЕНА',450,271);
 }
 g.fillStyle='#ffffff20';g.fillRect(0,0,W,62);g.fillStyle='#fff8e9';g.font='bold 17px Georgia';g.textAlign='center';g.fillText(z.name.toUpperCase(),450,39);
+
+// Ornate theatre foyer overlay: velvet curtains, gilded trim, warm sconces and chandelier
+g.save();
+const curtain=(x,w)=>{g.fillStyle='#71343d';g.fillRect(x,62,w,455);for(let k=0;k<5;k++){g.fillStyle=k%2?'#8d454b':'#9f5558';g.beginPath();g.moveTo(x+k*w/5,62);g.quadraticCurveTo(x+(k+.5)*w/5,95,x+(k+1)*w/5,62);g.lineTo(x+(k+1)*w/5,517);g.quadraticCurveTo(x+(k+.5)*w/5,492,x+k*w/5,517);g.closePath();g.fill()}};
+curtain(22,54);curtain(824,54);
+g.fillStyle='#c59a58';g.fillRect(77,63,5,450);g.fillRect(818,63,5,450);
+g.fillStyle='#e0bd78';g.fillRect(78,63,744,7);
+g.fillStyle='#7d3a42';g.beginPath();g.moveTo(78,63);g.quadraticCurveTo(150,125,220,67);g.quadraticCurveTo(300,125,380,67);g.quadraticCurveTo(450,125,520,67);g.quadraticCurveTo(600,125,680,67);g.quadraticCurveTo(750,125,822,63);g.lineTo(822,88);g.quadraticCurveTo(750,148,680,91);g.quadraticCurveTo(600,148,520,91);g.quadraticCurveTo(450,148,380,91);g.quadraticCurveTo(300,148,220,91);g.quadraticCurveTo(150,148,78,88);g.closePath();g.fill();
+g.strokeStyle='#d7b36d';g.lineWidth=3;g.stroke();
+function wallSconce(x,y){g.fillStyle='#c59a58';g.fillRect(x-3,y,6,28);g.fillStyle='#f8d995';g.beginPath();g.moveTo(x-11,y);g.quadraticCurveTo(x,y-25,x+11,y);g.quadraticCurveTo(x,y+14,x-11,y);g.fill();g.fillStyle='#fff0c1';g.beginPath();g.arc(x,y-3,4,0,7);g.fill();g.fillStyle='#ffe5a044';g.beginPath();g.arc(x,y-3,24,0,7);g.fill()}
+wallSconce(110,180);wallSconce(790,180);
+g.fillStyle='#b88c4e';g.beginPath();g.arc(450,106,22,0,7);g.fill();g.fillStyle='#f8e2ad';g.beginPath();g.arc(450,106,13,0,7);g.fill();for(let a=0;a<8;a++){let ang=a*Math.PI/4;g.fillStyle='#d9b56f';g.beginPath();g.arc(450+Math.cos(ang)*30,106+Math.sin(ang)*18,4,0,7);g.fill()}
+if(zone==='square'){
+g.fillStyle='#8b4549';g.fillRect(105,125,122,72);g.strokeStyle='#d5b36e';g.lineWidth=5;g.strokeRect(105,125,122,72);g.fillStyle='#f2dfbb';g.font='bold 15px Georgia';g.fillText('АФІШІ',166,164);
+g.fillStyle='#a14e52';g.fillRect(668,125,155,74);g.strokeStyle='#d5b36e';g.lineWidth=4;g.strokeRect(668,125,155,74);g.fillStyle='#f4dfb7';g.fillText('КАСА',745,165);
+g.fillStyle='#b28b52';g.fillRect(340,510,220,8);
+}
+g.restore();
+
 near=null;let min=59;
 for(const o of z.objects){let d=Math.hypot(p.x-o.x,p.y-o.y);if(d<min){min=d;near=o}
 if(o.type==='gate'){g.fillStyle='#746b5c';g.fillRect(o.x-47,o.y-23,94,48);g.fillStyle='#e9d9bd';g.fillRect(o.x-39,o.y-17,78,36);g.fillStyle='#8d7458';g.fillRect(o.x-31,o.y-12,62,31);g.fillStyle='#f3dca7';g.beginPath();g.arc(o.x+20,o.y+3,3,0,7);g.fill();g.fillStyle='#fffdf4';g.font='bold 11px system-ui';g.fillText('ПРОХІД',o.x,o.y+5)}
