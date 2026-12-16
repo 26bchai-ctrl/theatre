@@ -4,17 +4,48 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Таємниця зачиненого театру</title>
 <style>
-:root{--gold:#f2c66d;--ink:#160f20;--panel:#261b2d;--muted:#c9b9c9}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#39243b,#120d19 70%);color:#fff5df;font:16px system-ui,Segoe UI,sans-serif;min-height:100vh}
-header{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#e7c77d;letter-spacing:.12em;font-size:13px}
-main{max-width:1120px;margin:0 auto;padding:8px 18px 28px}.hero{text-align:center;margin:12px auto 18px}.eyebrow{color:var(--gold);letter-spacing:.22em;font-weight:800;font-size:12px}.hero h1{font: bold clamp(34px,6vw,62px)/1.05 Georgia,serif;margin:12px 0}.hero p{color:#d7c8d7;margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}.gamebox,.side{background:#241b2bd9;border:1px solid #59445b;border-radius:18px;padding:14px;box-shadow:0 18px 50px #0005}
-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#211627;image-rendering:pixelated;outline:1px solid #785c66}
-.hud{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:10px 2px;color:#e6d7e6;font-size:13px}.pill{background:#392a3e;padding:7px 11px;border-radius:20px}.pill b{color:var(--gold)}
-.side h2{font:26px Georgia,serif;margin:4px 0 12px}.side p,.side li{color:#d4c5d6;font-size:14px;line-height:1.5}.side ul{padding-left:19px}.quest{padding:10px;border-radius:10px;background:#382a3e;margin:8px 0}.quest.done{border:1px solid #a8b879;color:#d8edb2}.quest.active{border:1px solid var(--gold)}button{border:0;border-radius:11px;padding:11px 15px;background:var(--gold);color:#24172a;font-weight:800;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:#48364d;color:#fff0d8;border:1px solid #6b536f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dialog{margin-top:12px;min-height:76px;padding:13px 15px;background:#342638;border:1px solid #614d61;border-radius:12px;color:#f2e6d7;line-height:1.5}.dialog strong{color:var(--gold)}.mobile{display:none;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;margin-top:12px}.mobile button{padding:10px 0;font-size:18px}.mobile button:nth-child(1){grid-column:2}.mobile button:nth-child(2){grid-column:1;grid-row:2}.mobile button:nth-child(3){grid-column:2;grid-row:2}.mobile button:nth-child(4){grid-column:3;grid-row:2}
-.overlay{position:fixed;inset:0;background:#100b18eF;display:grid;place-items:center;padding:20px;z-index:5}.modal{max-width:580px;background:#2b2032;border:1px solid #80617b;border-radius:20px;padding:28px;text-align:center;box-shadow:0 25px 90px #0009}.modal h2{font:36px Georgia,serif;margin:10px 0;color:var(--gold)}.modal p{color:#e1d3df;line-height:1.6}.modal .small{font-size:13px;color:#bcaebd}.hidden{display:none!important}
+:root{--gold:#a8793d;--ink:#514653;--panel:#fffaf2;--muted:#756b78;--lav:#e9e1ed;--rose:#ead6d5;--line:#e4d8cb}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#f7f0e8 0%,#f2eaf0 48%,#edf0e8 100%);color:#514653;font:16px/1.55 system-ui,"Segoe UI",sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8b6848;letter-spacing:.1em;font-size:12px;font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:8px 18px 32px}
+.hero{text-align:center;margin:14px auto 24px}
+.eyebrow{color:#9a744b;letter-spacing:.18em;font-weight:800;font-size:11px}
+.hero h1{font:bold clamp(34px,6vw,58px)/1.08 Georgia,serif;margin:10px 0;color:#665268}
+.hero p{color:#786e79;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.gamebox,.side{background:#fffaf4;border:1px solid #e6d9cc;border-radius:20px;padding:15px;box-shadow:0 10px 30px #6f5b4b12}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#eee5e5;image-rendering:pixelated;outline:1px solid #dfd1c5}
+.hud{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:12px 2px;color:#625967;font-size:13px}
+.pill{background:#f0e9ed;padding:7px 11px;border-radius:20px;border:1px solid #e4d9e3}
+.pill b{color:#87623e}
+.side h2{font:26px Georgia,serif;margin:4px 0 12px;color:#68536c}
+.side p,.side li{color:#706875;font-size:14px;line-height:1.6}
+.side ul{padding-left:19px}
+.quest{padding:10px 12px;border-radius:11px;background:#f4eef2;margin:8px 0;color:#665e69;font-size:13px}
+.quest.done{border:1px solid #b8c9a8;background:#eff3e9;color:#56684b}
+.quest.active{border:1px solid #d8b77d;background:#fbf5e9}
+button{border:0;border-radius:12px;padding:11px 16px;background:#d8b77d;color:#493b37;font-weight:750;cursor:pointer;box-shadow:0 2px 0 #b89a67;transition:filter .15s,transform .15s}
+button:hover{filter:brightness(1.035);transform:translateY(-1px)}
+button:focus-visible{outline:3px solid #a78ab0;outline-offset:3px}
+button.secondary{background:#eee7ef;color:#625269;border:1px solid #dcd0df;box-shadow:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.dialog{margin-top:13px;min-height:76px;padding:14px 16px;background:#f5eff3;border:1px solid #e5d9e2;border-radius:13px;color:#5f5662;line-height:1.6}
+.dialog strong{color:#87623e}
+.mobile{display:none;grid-template-columns:repeat(3,48px);gap:6px;justify-content:center;margin-top:14px}
+.mobile button{padding:10px 0;font-size:18px;background:#e9e1ed;color:#625269;box-shadow:none;border:1px solid #d8cbdc}
+.mobile button:nth-child(1){grid-column:2}
+.mobile button:nth-child(2){grid-column:1;grid-row:2}
+.mobile button:nth-child(3){grid-column:2;grid-row:2}
+.mobile button:nth-child(4){grid-column:3;grid-row:2}
+.overlay{position:fixed;inset:0;background:#514653a8;backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;z-index:5}
+.modal{max-width:580px;background:#fffaf3;border:1px solid #e5d5c7;border-radius:22px;padding:30px;text-align:center;box-shadow:0 22px 70px #34253630}
+.modal h2{font:36px Georgia,serif;margin:10px 0;color:#735b76}
+.modal p{color:#6f6570;line-height:1.7}
+.modal .small{font-size:13px;color:#928894}
+.hidden{display:none!important}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h2{grid-column:1/-1}.mobile{display:grid}}
-@media(max-width:540px){header{font-size:10px}.side{display:block}.gamebox{padding:8px}.hero p{font-size:14px}}
+@media(max-width:540px){header{font-size:10px}.side{display:block}.gamebox{padding:9px}.hero p{font-size:14px}.modal{padding:24px 20px}.modal h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -40,27 +71,27 @@ const c=document.getElementById('world'),ctx=c.getContext('2d'),W=960,H=540;
 const ui={dialog:document.getElementById('dialog'),place:document.getElementById('place'),count:document.getElementById('count'),clues:document.getElementById('clues'),objective:document.getElementById('objective')};
 let room='foyer',player={x:470,y:390,r:16,speed:3.1},keys={},items=[],got=new Set(),clues=0,doorOpen=false,finished=false,near=null,frame=0;
 const rooms={
-foyer:{name:'Фоє',floor:'#463348',wall:'#6b4b63',title:'ФОЄ ТЕАТРУ',objects:[
+foyer:{name:'Фоє',floor:'#dfd2c8',wall:'#b99eaa',title:'ФОЄ ТЕАТРУ',objects:[
 {x:190,y:180,w:100,h:60,type:'desk',label:'Стійка адміністратора'},
 {x:760,y:180,w:90,h:65,type:'plant',label:'Велика пальма'},
 {x:480,y:120,w:90,h:50,type:'door',label:'Двері до коридору',to:'hall'},
 {x:250,y:330,w:28,h:28,type:'person',label:'Директор',talk:'Директор: «Марта мала зустрітися зі мною перед виставою. Я знайшов біля її гримерки старий ключ. Він міг упасти за кулісами…»'},
 {x:700,y:370,w:25,h:25,type:'item',id:'ticket',label:'Зім’ятий квиток',talk:'На квитку написано: «Не йди за світлом. Шукай там, де зберігають голоси».',take:true}
 ]},
-hall:{name:'Коридор',floor:'#344050',wall:'#53647a',title:'ЗАКУЛІСНИЙ КОРИДОР',objects:[
+hall:{name:'Коридор',floor:'#d5dce0',wall:'#a7b7c0',title:'ЗАКУЛІСНИЙ КОРИДОР',objects:[
 {x:480,y:100,w:100,h:48,type:'door',label:'Повернутися у фоє',to:'foyer'},
 {x:190,y:240,w:80,h:45,type:'door',label:'Гримерка',to:'dressing'},
 {x:760,y:240,w:80,h:45,type:'door',label:'Сцена',to:'stage'},
 {x:475,y:340,w:28,h:28,type:'person',label:'Освітлювач',talk:'Освітлювач: «Я бачив, як хтось ішов до старої костюмерної. І ще: Марта завжди залишала нотатки біля дзеркала».',once:'light'},
 {x:700,y:420,w:26,h:26,type:'item',id:'feather',label:'Синє перо',talk:'Синє перо з костюма головного персонажа. Воно пахне димом.',take:true}
 ]},
-dressing:{name:'Гримерка',floor:'#4a3540',wall:'#80566a',title:'ГРИМЕРКА МАРТИ',objects:[
+dressing:{name:'Гримерка',floor:'#e7d6d7',wall:'#c7a6ad',title:'ГРИМЕРКА МАРТИ',objects:[
 {x:480,y:100,w:100,h:48,type:'door',label:'Вийти в коридор',to:'hall'},
 {x:250,y:240,w:100,h:55,type:'desk',label:'Туалетний столик'},
 {x:740,y:260,w:28,h:28,type:'item',id:'note',label:'Записка за дзеркалом',talk:'Записка Марти: «Якщо мене шукають, нехай згадають нашу першу виставу. Відповідь там, де час зупинився».',take:true},
 {x:250,y:390,w:28,h:28,type:'item',id:'key',label:'Старий латунний ключ',talk:'Ти знайшов ключ із биркою «Костюмерна».',take:true}
 ]},
-stage:{name:'Сцена',floor:'#542b36',wall:'#8b3e4b',title:'ГОЛОВНА СЦЕНА',objects:[
+stage:{name:'Сцена',floor:'#ead4d2',wall:'#bf9295',title:'ГОЛОВНА СЦЕНА',objects:[
 {x:480,y:100,w:100,h:48,type:'door',label:'Повернутися в коридор',to:'hall'},
 {x:780,y:100,w:100,h:48,type:'door',label:'Таємна костюмерна',to:'costume'},
 {x:220,y:250,w:95,h:65,type:'curtain',label:'Важка завіса'},
@@ -68,7 +99,7 @@ stage:{name:'Сцена',floor:'#542b36',wall:'#8b3e4b',title:'ГОЛОВНА С
 {x:480,y:360,w:28,h:28,type:'item',id:'watch',label:'Зупинений кишеньковий годинник',talk:'Годинник зупинився на 7:15 — час першої вистави Марти. На кришці вигравірувано: «Костюмерна».',take:true},
 {x:730,y:420,w:28,h:28,type:'person',label:'Суфлер',talk:'Суфлер: «Марта не зникла через небезпеку. Вона хотіла, щоб хтось знайшов її таємну виставу. Але без ключа туди не потрапити».',once:'prompter'}
 ]},
-costume:{name:'Костюмерна',floor:'#45402d',wall:'#776b43',title:'СТАРА КОСТЮМЕРНА',objects:[
+costume:{name:'Костюмерна',floor:'#e5dfc9',wall:'#b6aa83',title:'СТАРА КОСТЮМЕРНА',objects:[
 {x:480,y:100,w:100,h:48,type:'door',label:'Вийти на сцену',to:'stage'},
 {x:260,y:260,w:28,h:28,type:'person',label:'Марта',talk:'Марта: «Ти мене знайшов! Я готувала сюрприз — таємну виставу для всіх працівників. Я сховалася тут, щоб перевірити, чи театр ще вміє дивувати. Допоможеш мені повернутися на сцену?»',once:'marta'}
 ]}
@@ -78,24 +109,24 @@ function loadRoom(name){room=name;player.x=480;player.y=445;near=null;ui.place.t
 function draw(){
 const r=rooms[room];ctx.fillStyle=r.floor;ctx.fillRect(0,0,W,H);
 ctx.fillStyle=r.wall;ctx.fillRect(0,0,W,70);ctx.fillRect(0,0,24,H);ctx.fillRect(W-24,0,24,H);ctx.fillRect(0,H-24,W,24);
-for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff08':'#0000000b';ctx.fillRect(30+i*94,75,2,440)}
-ctx.textAlign='center';ctx.fillStyle='#f5d28b';ctx.font='bold 20px Georgia';ctx.fillText(r.title,W/2,43);
-ctx.fillStyle='#ffffff22';ctx.fillRect(420,70,120,10);
+for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff40':'#806b5b0a';ctx.fillRect(30+i*94,75,2,440)}
+ctx.textAlign='center';ctx.fillStyle='#fff9ef';ctx.font='bold 20px Georgia';ctx.fillText(r.title,W/2,43);
+ctx.fillStyle='#ffffff70';ctx.fillRect(420,70,120,10);
 near=null;let best=60;
 for(const o of r.objects){
 const d=Math.hypot(player.x-o.x,player.y-o.y);if(d<best){best=d;near=o}
-if(o.type==='door'){ctx.fillStyle=(o.to==='stage'&&!doorOpen)?'#6c2736':'#704d50';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#d5ad6c';ctx.lineWidth=4;ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#f6d68c';ctx.beginPath();ctx.arc(o.x+o.w/2-13,o.y,4,0,7);ctx.fill();if(o.to==='stage'&&!doorOpen){ctx.fillStyle='#fff1d4';ctx.font='12px system-ui';ctx.fillText('ЗАМКНЕНО',o.x,o.y+5)}}
-else if(o.type==='desk'){ctx.fillStyle='#76523d';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#c89d67';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,8)}
-else if(o.type==='plant'){ctx.fillStyle='#73503b';ctx.fillRect(o.x-10,o.y,20,32);ctx.fillStyle='#47734e';for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(o.x+Math.cos(k)*20,o.y-12+Math.sin(k)*13,14,8,k,0,7);ctx.fill()}}
-else if(o.type==='curtain'){ctx.fillStyle='#9b4052';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#e6b66e';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
-else if(o.type==='person'){ctx.fillStyle='#f0c58d';ctx.beginPath();ctx.arc(o.x,o.y-13,10,0,7);ctx.fill();ctx.fillStyle=o.label==='Марта'?'#9c6baf':'#536d91';ctx.fillRect(o.x-11,o.y-3,22,27);ctx.fillStyle='#fff0dc';ctx.font='13px system-ui';ctx.fillText(o.label,o.x,o.y+39)}
-else if(o.type==='item'&&!got.has(o.id)){ctx.fillStyle=o.id==='key'?'#f2c66d':o.id==='feather'?'#79a8d2':'#d6c1a0';ctx.beginPath();ctx.arc(o.x,o.y,12+Math.sin(frame/10)*2,0,7);ctx.fill();ctx.fillStyle='#261a2b';ctx.font='bold 13px system-ui';ctx.fillText(o.id==='key'?'⚿':o.id==='feather'?'✦':o.id==='watch'?'◷':'✉',o.x,o.y+5)}
+if(o.type==='door'){ctx.fillStyle=(o.to==='stage'&&!doorOpen)?'#6c2736':'#704d50';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#f4e2bd';ctx.lineWidth=4;ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#f8e6c7';ctx.beginPath();ctx.arc(o.x+o.w/2-13,o.y,4,0,7);ctx.fill();if(o.to==='stage'&&!doorOpen){ctx.fillStyle='#fffaf0';ctx.font='12px system-ui';ctx.fillText('ЗАМКНЕНО',o.x,o.y+5)}}
+else if(o.type==='desk'){ctx.fillStyle='#98785f';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#d9bd92';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,8)}
+else if(o.type==='plant'){ctx.fillStyle='#98785f';ctx.fillRect(o.x-10,o.y,20,32);ctx.fillStyle='#789b7a';for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(o.x+Math.cos(k)*20,o.y-12+Math.sin(k)*13,14,8,k,0,7);ctx.fill()}}
+else if(o.type==='curtain'){ctx.fillStyle='#bd8990';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#f3dfb7';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
+else if(o.type==='person'){ctx.fillStyle='#e4bd98';ctx.beginPath();ctx.arc(o.x,o.y-13,10,0,7);ctx.fill();ctx.fillStyle=o.label==='Марта'?'#a68ab2':'#819aa8';ctx.fillRect(o.x-11,o.y-3,22,27);ctx.fillStyle='#554a53';ctx.font='13px system-ui';ctx.fillText(o.label,o.x,o.y+39)}
+else if(o.type==='item'&&!got.has(o.id)){ctx.fillStyle=o.id==='key'?'#d5ae62':o.id==='feather'?'#83a9bc':'#c8a88a';ctx.beginPath();ctx.arc(o.x,o.y,12+Math.sin(frame/10)*2,0,7);ctx.fill();ctx.fillStyle='#594c50';ctx.font='bold 13px system-ui';ctx.fillText(o.id==='key'?'⚿':o.id==='feather'?'✦':o.id==='watch'?'◷':'✉',o.x,o.y+5)}
 }
-ctx.fillStyle='#1a101c';ctx.beginPath();ctx.ellipse(player.x,player.y+14,14,6,0,0,7);ctx.fill();
-ctx.fillStyle='#f3c99b';ctx.beginPath();ctx.arc(player.x,player.y-7,10,0,7);ctx.fill();
-ctx.fillStyle='#496d83';ctx.fillRect(player.x-10,player.y+3,20,21);
-ctx.fillStyle='#e8d6bf';ctx.fillRect(player.x-9,player.y+21,7,9);ctx.fillRect(player.x+2,player.y+21,7,9);
-if(near){ctx.fillStyle='#fff2ce';ctx.font='bold 16px system-ui';ctx.fillText('E · '+near.label,player.x,player.y-34)}
+ctx.fillStyle='#8d7c75';ctx.beginPath();ctx.ellipse(player.x,player.y+14,14,6,0,0,7);ctx.fill();
+ctx.fillStyle='#e8c6a6';ctx.beginPath();ctx.arc(player.x,player.y-7,10,0,7);ctx.fill();
+ctx.fillStyle='#7d9da5';ctx.fillRect(player.x-10,player.y+3,20,21);
+ctx.fillStyle='#f7eee1';ctx.fillRect(player.x-9,player.y+21,7,9);ctx.fillRect(player.x+2,player.y+21,7,9);
+if(near){ctx.fillStyle='#5d4e57';ctx.font='bold 16px system-ui';ctx.fillText('E · '+near.label,player.x,player.y-34)}
 frame++;requestAnimationFrame(draw)
 }
 function interact(){
