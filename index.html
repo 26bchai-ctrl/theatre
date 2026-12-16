@@ -155,7 +155,7 @@ if(near){ctx.fillStyle='#fff0cc';ctx.font='bold 15px system-ui';ctx.textAlign='c
 frame++;
 }
 function render(){drawRoom();requestAnimationFrame(render)}
-function move(){let dx=0,dy=0;if(keys.ArrowLeft||keys.KeyA)dx--;if(keys.ArrowRight||keys.KeyD)dx++;if(keys.ArrowUp||keys.KeyW)dy--;if(keys.ArrowDown||keys.KeyS)dy++;if(dx||dy){let n=Math.hypot(dx,dy);player.x=Math.max(112,Math.min(788,player.x+dx/n*3.2));player.y=Math.max(135,Math.min(470,player.y+dy/n*3.2))}requestAnimationFrame(move)}
+function move(){let dx=0,dy=0;if(keys.ArrowLeft||keys.KeyA)dx--;if(keys.ArrowRight||keys.KeyD)dx++;if(keys.ArrowUp||keys.KeyW)dy--;if(keys.ArrowDown||keys.KeyS)dy++;if(dx||dy){let n=Math.hypot(dx,dy);player.x=Math.max(48,Math.min(852,player.x+dx/n*3.2));player.y=Math.max(70,Math.min(505,player.y+dy/n*3.2))}requestAnimationFrame(move)}
 const codes={ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',KeyW:'KeyW',KeyA:'KeyA',KeyS:'KeyS',KeyD:'KeyD'};
 addEventListener('keydown',e=>{let k=codes[e.code];if(k){keys[k]=true;e.preventDefault()}if((e.code==='KeyE'||['e','у'].includes(e.key.toLowerCase()))&&!e.repeat){e.preventDefault();interact()}});
 addEventListener('keyup',e=>{if(codes[e.code])keys[codes[e.code]]=false});addEventListener('blur',()=>keys={});
