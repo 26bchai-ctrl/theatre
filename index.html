@@ -82,65 +82,76 @@ function reset(){room='foyer';player={x:450,y:440};keys={};pages=new Set();clues
 function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function drawRoom(){
 const r=rooms[room];ctx.clearRect(0,0,W,H);
-ctx.fillStyle='#4c3939';ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#765b50';ctx.fillRect(0,0,W,78);ctx.fillStyle='#b78d56';ctx.fillRect(0,75,W,6);
-ctx.fillStyle='#34282d';ctx.fillRect(0,0,30,H);ctx.fillRect(870,0,30,H);
-ctx.fillStyle='#8c6a55';ctx.fillRect(35,80,830,435);
-for(let y=90;y<510;y+=34)for(let x=40;x<860;x+=48){ctx.fillStyle=((x+y)%3?'#ffffff0b':'#1c121512');ctx.fillRect(x,y,40,25);ctx.strokeStyle='#d8b88b22';ctx.strokeRect(x,y,40,25)}
-// wall moulding and golden pilasters
-ctx.strokeStyle='#c59c60';ctx.lineWidth=4;ctx.strokeRect(42,88,816,415);ctx.lineWidth=2;ctx.strokeRect(52,98,796,395);
-for(let x=70;x<850;x+=130){ctx.fillStyle='#c49a5c';ctx.fillRect(x,90,5,405);ctx.fillStyle='#e0c28c';ctx.fillRect(x-5,90,15,7);ctx.fillRect(x-5,488,15,7)}
-// velvet curtain side panels and valance
-ctx.fillStyle='#6d303b';ctx.fillRect(35,80,65,430);ctx.fillRect(800,80,65,430);
-for(let x=40;x<100;x+=14){ctx.fillStyle=x%2?'#8a4149':'#76343e';ctx.beginPath();ctx.moveTo(x,80);ctx.quadraticCurveTo(x+8,110,x+14,80);ctx.lineTo(x+14,510);ctx.quadraticCurveTo(x+8,480,x,510);ctx.fill()}
-for(let x=802;x<862;x+=14){ctx.fillStyle=x%2?'#8a4149':'#76343e';ctx.beginPath();ctx.moveTo(x,80);ctx.quadraticCurveTo(x+8,110,x+14,80);ctx.lineTo(x+14,510);ctx.quadraticCurveTo(x+8,480,x,510);ctx.fill()}
-ctx.fillStyle='#8a4149';ctx.beginPath();ctx.moveTo(100,80);ctx.quadraticCurveTo(170,125,240,80);ctx.quadraticCurveTo(310,125,380,80);ctx.quadraticCurveTo(450,125,520,80);ctx.quadraticCurveTo(590,125,660,80);ctx.quadraticCurveTo(730,125,800,80);ctx.lineTo(800,112);ctx.quadraticCurveTo(730,150,660,112);ctx.quadraticCurveTo(590,150,520,112);ctx.quadraticCurveTo(450,150,380,112);ctx.quadraticCurveTo(310,150,240,112);ctx.quadraticCurveTo(170,150,100,112);ctx.fill();
-function sconce(x,y){ctx.fillStyle='#c99c5c';ctx.fillRect(x-3,y,6,26);ctx.fillStyle='#f4d58d';ctx.beginPath();ctx.ellipse(x,y-5,10,15,0,0,7);ctx.fill();ctx.fillStyle='#ffe4a033';ctx.beginPath();ctx.arc(x,y-5,31,0,7);ctx.fill()}
-sconce(130,185);sconce(770,185);
-ctx.fillStyle='#e1c18a';ctx.beginPath();ctx.arc(450,105,17,0,7);ctx.fill();ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(450,105,8,0,7);ctx.fill();
+// Indoor room: wooden parquet, paneled walls, ceiling cornice and warm theatre lighting
+ctx.fillStyle='#30242a';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#6e5147';ctx.fillRect(24,20,852,500);
+ctx.fillStyle='#b68a55';ctx.fillRect(24,20,852,12);ctx.fillRect(24,508,852,12);
+ctx.fillStyle='#49343a';ctx.fillRect(36,32,828,465);
+ctx.fillStyle='#8a6954';ctx.fillRect(46,42,808,445);
+// parquet floor with perspective boards
+ctx.save();ctx.beginPath();ctx.rect(48,175,804,310);ctx.clip();
+for(let y=180;y<500;y+=34){ctx.fillStyle=y%2?'#987455':'#89684e';ctx.fillRect(48,y,804,34);ctx.strokeStyle='#4b342f';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(852,y);ctx.stroke();for(let x=48+(Math.floor(y/34)%2)*35;x<852;x+=70){ctx.strokeStyle='#d3ad79';ctx.lineWidth=1;ctx.strokeRect(x,y,70,34)}}
+ctx.restore();
+// decorated wall panels
+ctx.fillStyle='#6c303b';ctx.fillRect(48,42,804,132);
+ctx.fillStyle='#8d4248';ctx.fillRect(60,54,780,108);
+ctx.strokeStyle='#d3ae70';ctx.lineWidth=4;ctx.strokeRect(60,54,780,108);
+for(let x=80;x<840;x+=150){ctx.fillStyle='#5b3035';ctx.fillRect(x,65,105,88);ctx.strokeStyle='#c9a269';ctx.lineWidth=3;ctx.strokeRect(x,65,105,88);ctx.strokeStyle='#e1c58d';ctx.lineWidth=1;ctx.strokeRect(x+7,72,91,74)}
+// gilded pilasters and ceiling moulding
+for(let x=48;x<=852;x+=200){ctx.fillStyle='#d0aa69';ctx.fillRect(x,42,8,132);ctx.fillStyle='#f0d49b';ctx.fillRect(x-5,42,18,7);ctx.fillRect(x-5,167,18,7)}
+ctx.fillStyle='#d2ad6c';ctx.fillRect(48,174,804,7);
+ctx.fillStyle='#f5d99b';ctx.beginPath();ctx.arc(450,38,15,0,Math.PI*2);ctx.fill();
+function lamp(x){ctx.fillStyle='#d2aa68';ctx.fillRect(x-3,103,6,30);ctx.fillStyle='#ffe2a1';ctx.beginPath();ctx.ellipse(x,100,10,16,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,222,150,.13)';ctx.beginPath();ctx.arc(x,100,48,0,Math.PI*2);ctx.fill()}
+lamp(125);lamp(775);
+// Interior-specific furnishings
 if(room==='foyer'){
-rounded(130,160,190,115,8,'#9a6650');ctx.strokeStyle='#d6b16d';ctx.lineWidth=5;ctx.strokeRect(130,160,190,115);ctx.fillStyle='#f5e4c5';ctx.font='bold 22px Georgia';ctx.textAlign='center';ctx.fillText('АФІШІ',225,220);
-rounded(590,160,180,110,8,'#a77b4e');ctx.strokeStyle='#e0bd78';ctx.strokeRect(590,160,180,110);ctx.fillStyle='#fff0d2';ctx.fillText('КАСА',680,220);
-ctx.fillStyle='#6d303b';ctx.beginPath();ctx.ellipse(450,330,120,52,0,0,7);ctx.fill();ctx.fillStyle='#c49a5c';ctx.beginPath();ctx.ellipse(450,320,110,45,0,0,7);ctx.fill();ctx.fillStyle='#7c4a49';ctx.beginPath();ctx.ellipse(450,316,94,34,0,0,7);ctx.fill();
+// grand carpet, reception desk, poster frames and velvet rope
+ctx.fillStyle='#6d2938';ctx.beginPath();ctx.moveTo(275,190);ctx.lineTo(625,190);ctx.lineTo(690,485);ctx.lineTo(210,485);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#d8b574';ctx.lineWidth=5;ctx.stroke();
+ctx.fillStyle='#8e4d42';ctx.fillRect(105,205,170,90);ctx.strokeStyle='#e1bd79';ctx.lineWidth=4;ctx.strokeRect(105,205,170,90);ctx.fillStyle='#f6e3bf';ctx.font='bold 19px Georgia';ctx.textAlign='center';ctx.fillText('АФІШІ',190,255);
+ctx.fillStyle='#8d5d3e';ctx.fillRect(650,205,145,92);ctx.strokeRect(650,205,145,92);ctx.fillStyle='#f6e3bf';ctx.fillText('КАСА',722,257);
+ctx.fillStyle='#50353a';ctx.fillRect(355,185,190,58);ctx.fillStyle='#bd945b';ctx.fillRect(355,185,190,9);ctx.fillStyle='#f4dfb7';ctx.font='bold 16px Georgia';ctx.fillText('ГАРДЕРОБ',450,222);
+for(let x of [280,620]){ctx.fillStyle='#c5a16a';ctx.fillRect(x,330,6,100);ctx.fillStyle='#8e4149';ctx.beginPath();ctx.arc(x,330,10,0,7);ctx.fill()}
 }else if(room==='auditorium'){
-ctx.fillStyle='#211b20';ctx.fillRect(120,140,660,330);ctx.fillStyle='#8d2638';ctx.fillRect(120,140,660,32);ctx.fillStyle='#d6b16d';ctx.fillRect(120,170,660,5);
-for(let row=0;row<4;row++)for(let col=0;col<9;col++){rounded(150+col*68,210+row*62,48,35,8,row%2?'#8b343e':'#a34449');ctx.fillStyle='#d3aa6d';ctx.fillRect(150+col*68,238+row*62,48,4)}
-ctx.fillStyle='#e4c58c';ctx.fillRect(430,140,40,7);
+// rows of plush seats, central aisle, proscenium and closed main curtain
+ctx.fillStyle='#3a242a';ctx.fillRect(100,185,700,295);ctx.fillStyle='#742d3b';ctx.fillRect(100,185,700,22);
+for(let row=0;row<4;row++)for(let col=0;col<9;col++){let x=125+col*73,y=225+row*59;if(col===4)continue;rounded(x,y,48,38,8,'#8d3944');ctx.fillStyle='#c49a5c';ctx.fillRect(x+3,y+31,42,4);ctx.fillStyle='#542c32';ctx.fillRect(x+4,y+38,40,7)}
+ctx.fillStyle='#6c303b';ctx.fillRect(355,170,190,18);ctx.strokeStyle='#d7b36f';ctx.strokeRect(355,170,190,18);
 }else if(room==='backstage'){
-ctx.fillStyle='#44363a';ctx.fillRect(120,130,660,350);for(let x=150;x<780;x+=100){ctx.strokeStyle='#b88d57';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,130);ctx.lineTo(x,480);ctx.stroke()}
-ctx.fillStyle='#9b454b';ctx.fillRect(120,130,35,350);ctx.fillRect(745,130,35,350);
-ctx.fillStyle='#d3b17a';ctx.fillRect(250,155,400,8);for(let x=270;x<650;x+=70){ctx.fillStyle='#d4b47a';ctx.fillRect(x,163,5,35)}
+// visible fly ropes, flats, scenery carts and working curtains
+ctx.fillStyle='#3a3033';ctx.fillRect(90,185,720,295);
+for(let x=150;x<800;x+=105){ctx.strokeStyle='#c3a06b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,80);ctx.lineTo(x,420);ctx.stroke();ctx.fillStyle='#8a4149';ctx.fillRect(x-28,205,56,170);ctx.strokeStyle='#d3ad70';ctx.strokeRect(x-28,205,56,170)}
+ctx.fillStyle='#6c4a38';ctx.fillRect(190,425,520,18);ctx.fillStyle='#d2ad6c';ctx.fillRect(205,420,490,5);
 }else if(room==='dressing'){
-for(let x of [145,610]){rounded(x,145,145,180,12,'#6f514b');ctx.strokeStyle='#d5b36e';ctx.lineWidth=5;ctx.strokeRect(x,145,145,180);ctx.fillStyle='#f4dca5';ctx.fillRect(x+12,160,121,150);for(let i=0;i<5;i++){ctx.fillStyle='#ffe9b7';ctx.beginPath();ctx.arc(x+12+i*30,150,5,0,7);ctx.fill()}}
-ctx.fillStyle='#9a7050';ctx.fillRect(340,350,220,12);for(let i=0;i<5;i++){ctx.strokeStyle=['#8a4c52','#b38a54','#627d70'][i%3];ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(355+i*40,360);ctx.lineTo(355+i*40,430);ctx.stroke()}
+for(let x of [125,625]){rounded(x,195,150,190,8,'#5a3838');ctx.strokeStyle='#d8b574';ctx.lineWidth=5;ctx.strokeRect(x,195,150,190);ctx.fillStyle='#d7c4a1';ctx.fillRect(x+13,210,124,160);ctx.strokeStyle='#f8dfa4';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(x+13+i*31,201,5,0,7);ctx.fill()}}
+ctx.fillStyle='#72513e';ctx.fillRect(340,370,220,18);for(let i=0;i<5;i++){ctx.strokeStyle=['#93434b','#b58b55','#55756a'][i%3];ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(360+i*40,390);ctx.lineTo(360+i*40,455);ctx.stroke()}
 }else if(room==='wardrobe'){
-ctx.fillStyle='#6d303b';ctx.fillRect(125,155,650,290);for(let i=0;i<8;i++){ctx.fillStyle=['#a95d5a','#627d70','#b28a54','#7c6385'][i%4];ctx.fillRect(150+i*78,190,55,150);ctx.fillStyle='#d9b778';ctx.fillRect(150+i*78,180,55,7)}
-ctx.fillStyle='#c39a61';ctx.fillRect(130,165,640,8)
+ctx.fillStyle='#5d3038';ctx.fillRect(100,190,700,275);ctx.strokeStyle='#d0a969';ctx.lineWidth=5;ctx.strokeRect(100,190,700,275);for(let i=0;i<9;i++){let x=125+i*73;ctx.fillStyle=['#a65a5b','#587568','#b38a54','#71617e'][i%4];ctx.fillRect(x,235,48,165);ctx.fillStyle='#d6b16e';ctx.fillRect(x-3,225,54,7);ctx.fillStyle='#e6d4b4';ctx.beginPath();ctx.arc(x+24,235,9,Math.PI,0);ctx.stroke()}
 }else if(room==='props'){
-for(let i=0;i<5;i++){ctx.fillStyle='#8b674d';ctx.fillRect(130+i*130,200,90,130);ctx.strokeStyle='#c69b60';ctx.lineWidth=4;ctx.strokeRect(130+i*130,200,90,130);ctx.fillStyle='#d7bd8c';ctx.font='13px Georgia';ctx.textAlign='center';ctx.fillText(['МАСКИ','КНИГИ','КЛЮЧІ','ЛИСТИ','РЕЧІ'][i],175+i*130,270)}
-ctx.fillStyle='#9d7652';ctx.fillRect(230,380,440,45);ctx.fillStyle='#d6b87f';ctx.fillRect(240,375,420,7)
+for(let i=0;i<5;i++){let x=115+i*137;ctx.fillStyle='#684631';ctx.fillRect(x,210,105,185);ctx.strokeStyle='#c69b60';ctx.lineWidth=4;ctx.strokeRect(x,210,105,185);ctx.fillStyle='#d7bd8c';ctx.font='bold 12px Georgia';ctx.textAlign='center';ctx.fillText(['МАСКИ','КНИГИ','КЛЮЧІ','ЛИСТИ','РЕЧІ'][i],x+52,290);ctx.fillStyle='#a87b51';ctx.fillRect(x+10,315,85,65)}
 }else if(room==='archive'){
-for(let x of [130,330,530,730]){ctx.fillStyle='#654535';ctx.fillRect(x,145,90,300);ctx.strokeStyle='#c49a5c';ctx.lineWidth=4;ctx.strokeRect(x,145,90,300);for(let y=190;y<420;y+=65){ctx.fillStyle='#b88b55';ctx.fillRect(x+12,y,66,42);ctx.fillStyle='#f2dfbd';ctx.fillRect(x+18,y+8,54,3)}}
+for(let x of [110,300,490,680]){ctx.fillStyle='#53382e';ctx.fillRect(x,185,110,285);ctx.strokeStyle='#c49a5c';ctx.lineWidth=4;ctx.strokeRect(x,185,110,285);for(let y=225;y<440;y+=65){ctx.fillStyle='#b88b55';ctx.fillRect(x+12,y,86,48);ctx.fillStyle='#f2dfbd';ctx.fillRect(x+20,y+10,70,3);ctx.fillRect(x+20,y+18,52,3)}}
 }else if(room==='stage'){
-ctx.fillStyle='#231a20';ctx.fillRect(110,125,680,355);ctx.fillStyle='#9d3744';ctx.fillRect(110,125,80,355);ctx.fillRect(710,125,80,355);
-for(let x=110;x<190;x+=16){ctx.fillStyle=x%2?'#b04e56':'#81313d';ctx.beginPath();ctx.moveTo(x,125);ctx.lineTo(x+16,125);ctx.lineTo(x+8,480);ctx.fill()}
-for(let x=710;x<790;x+=16){ctx.fillStyle=x%2?'#b04e56':'#81313d';ctx.beginPath();ctx.moveTo(x,125);ctx.lineTo(x+16,125);ctx.lineTo(x+8,480);ctx.fill()}
-ctx.fillStyle='#d7b474';ctx.fillRect(190,125,520,12);ctx.fillStyle='#7c5845';ctx.fillRect(190,440,520,40);
-ctx.fillStyle='#ffe5a055';ctx.beginPath();ctx.moveTo(450,140);ctx.lineTo(300,445);ctx.lineTo(600,445);ctx.closePath();ctx.fill();ctx.fillStyle='#f4d99e';ctx.beginPath();ctx.arc(450,160,15,0,7);ctx.fill();
+// full indoor stage, wings, proscenium arch and focused spotlight
+ctx.fillStyle='#21171e';ctx.fillRect(95,180,710,305);ctx.fillStyle='#7c2e3c';ctx.fillRect(95,180,85,305);ctx.fillRect(720,180,85,305);
+for(let x=100;x<180;x+=16){ctx.fillStyle=x%2?'#b04e56':'#81313d';ctx.fillRect(x,180,9,305)}
+for(let x=725;x<805;x+=16){ctx.fillStyle=x%2?'#b04e56':'#81313d';ctx.fillRect(x,180,9,305)}
+ctx.fillStyle='#d7b474';ctx.fillRect(180,180,540,12);ctx.fillStyle='#76513b';ctx.fillRect(180,450,540,35);
+ctx.fillStyle='rgba(255,229,160,.22)';ctx.beginPath();ctx.moveTo(450,190);ctx.lineTo(285,450);ctx.lineTo(615,450);ctx.closePath();ctx.fill();ctx.fillStyle='#ffe3a0';ctx.beginPath();ctx.arc(450,195,14,0,7);ctx.fill();
 }
-// room name plaque
-ctx.fillStyle='#34272b';ctx.fillRect(330,22,240,42);ctx.strokeStyle='#d2ad6b';ctx.lineWidth=2;ctx.strokeRect(330,22,240,42);ctx.fillStyle='#f3dfba';ctx.font='bold 17px Georgia';ctx.textAlign='center';ctx.fillText(r.name.toUpperCase(),450,49);
-// doors
-for(const d of r.doors){ctx.fillStyle='#d4b274';ctx.fillRect(d.x-45,d.y-30,90,55);ctx.fillStyle='#51373a';ctx.fillRect(d.x-38,d.y-24,76,49);ctx.fillStyle='#e9d5b0';ctx.font='bold 11px system-ui';ctx.fillText('ДВЕРІ',d.x,d.y+4)}
-near=null;let best=62;
+// room plaque
+ctx.fillStyle='#34272b';ctx.fillRect(330,12,240,42);ctx.strokeStyle='#d2ad6b';ctx.lineWidth=2;ctx.strokeRect(330,12,240,42);ctx.fillStyle='#f3dfba';ctx.font='bold 17px Georgia';ctx.textAlign='center';ctx.fillText(r.name.toUpperCase(),450,39);
+// Doors are real interactive exits; frame and label
+near=null;let best=64;
+for(const d of r.doors){ctx.fillStyle='#c69b60';ctx.fillRect(d.x-48,d.y-32,96,62);ctx.fillStyle='#402a30';ctx.fillRect(d.x-40,d.y-25,80,55);ctx.fillStyle='#f0dcb8';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(d.label.toUpperCase(),d.x,d.y+5);const dist=Math.hypot(player.x-d.x,player.y-d.y);if(dist<best){best=dist;near={type:'door',...d,name:d.label}}}
 for(const o of r.objects){const dist=Math.hypot(player.x-o.x,player.y-o.y);if(dist<best){best=dist;near=o}
-if(o.type==='person'){ctx.fillStyle='#e6bd98';ctx.beginPath();ctx.arc(o.x,o.y-13,12,0,7);ctx.fill();ctx.fillStyle=o.id==='actor'?'#a17a55':'#59756c';ctx.fillRect(o.x-13,o.y,26,31);ctx.fillStyle='#f0dfc4';ctx.fillRect(o.x-9,o.y+7,18,5);ctx.fillStyle='#f7e7cb';ctx.font='bold 13px system-ui';ctx.fillText(o.name,o.x,o.y+48)}
+if(o.type==='person'){ctx.fillStyle='#e6bd98';ctx.beginPath();ctx.arc(o.x,o.y-13,12,0,7);ctx.fill();ctx.fillStyle=o.id==='actor'?'#a17a55':'#59756c';ctx.fillRect(o.x-13,o.y,26,31);ctx.fillStyle='#f0dfc4';ctx.fillRect(o.x-9,o.y+7,18,5);ctx.fillStyle='#f7e7cb';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(o.name,o.x,o.y+48)}
 if(o.type==='page'&&!pages.has(o.id)){ctx.save();ctx.translate(o.x,o.y+Math.sin(frame/12)*4);ctx.rotate(-.1);ctx.fillStyle='#e7c985';ctx.fillRect(-13,-17,26,34);ctx.fillStyle='#765b42';ctx.fillRect(-8,-9,16,2);ctx.fillRect(-8,-2,13,2);ctx.fillRect(-8,5,16,2);ctx.restore()}
 if(o.type==='clue'&&!clues.has(o.id)){ctx.fillStyle='#d6b16d';ctx.beginPath();ctx.arc(o.x,o.y,15,0,7);ctx.fill();ctx.fillStyle='#75434a';ctx.font='bold 17px Georgia';ctx.fillText('✦',o.x,o.y+6)}
 if(o.type==='item'){ctx.fillStyle='#b68b55';ctx.fillRect(o.x-13,o.y-13,26,26);ctx.fillStyle='#fff0c7';ctx.font='bold 16px Georgia';ctx.fillText('✧',o.x,o.y+6)}
 }
 ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(player.x,player.y+15,14,6,0,0,7);ctx.fill();ctx.fillStyle='#e7bd98';ctx.beginPath();ctx.arc(player.x,player.y-7,10,0,7);ctx.fill();ctx.fillStyle='#53766e';ctx.fillRect(player.x-10,player.y+3,20,23);ctx.fillStyle='#eee1cb';ctx.fillRect(player.x-9,player.y+24,7,8);ctx.fillRect(player.x+2,player.y+24,7,8);
-if(near){ctx.fillStyle='#fff0cc';ctx.font='bold 15px system-ui';ctx.fillText('E · '+(near.name||near.label),player.x,player.y-30)}
+if(near){ctx.fillStyle='#fff0cc';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText('E · '+(near.name||near.label),player.x,player.y-30)}
 frame++;
 }
 function render(){drawRoom();requestAnimationFrame(render)}
