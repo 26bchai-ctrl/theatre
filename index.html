@@ -1,170 +1,76 @@
-<!doctype html>
-<html lang="uk">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Таємниця зачиненого театру</title>
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Таємниця старого міста</title>
 <style>
-:root{--gold:#a8793d;--ink:#514653;--panel:#fffaf2;--muted:#756b78;--lav:#e9e1ed;--rose:#ead6d5;--line:#e4d8cb}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#f7f0e8 0%,#f2eaf0 48%,#edf0e8 100%);color:#514653;font:16px/1.55 system-ui,"Segoe UI",sans-serif;min-height:100vh}
-header{max-width:1120px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;color:#8b6848;letter-spacing:.1em;font-size:12px;font-weight:700}
-main{max-width:1120px;margin:0 auto;padding:8px 18px 32px}
-.hero{text-align:center;margin:14px auto 24px}
-.eyebrow{color:#9a744b;letter-spacing:.18em;font-weight:800;font-size:11px}
-.hero h1{font:bold clamp(34px,6vw,58px)/1.08 Georgia,serif;margin:10px 0;color:#665268}
-.hero p{color:#786e79;margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
-.gamebox,.side{background:#fffaf4;border:1px solid #e6d9cc;border-radius:20px;padding:15px;box-shadow:0 10px 30px #6f5b4b12}
-canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#eee5e5;image-rendering:pixelated;outline:1px solid #dfd1c5}
-.hud{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:12px 2px;color:#625967;font-size:13px}
-.pill{background:#f0e9ed;padding:7px 11px;border-radius:20px;border:1px solid #e4d9e3}
-.pill b{color:#87623e}
-.side h2{font:26px Georgia,serif;margin:4px 0 12px;color:#68536c}
-.side p,.side li{color:#706875;font-size:14px;line-height:1.6}
-.side ul{padding-left:19px}
-.quest{padding:10px 12px;border-radius:11px;background:#f4eef2;margin:8px 0;color:#665e69;font-size:13px}
-.quest.done{border:1px solid #b8c9a8;background:#eff3e9;color:#56684b}
-.quest.active{border:1px solid #d8b77d;background:#fbf5e9}
-button{border:0;border-radius:12px;padding:11px 16px;background:#d8b77d;color:#493b37;font-weight:750;cursor:pointer;box-shadow:0 2px 0 #b89a67;transition:filter .15s,transform .15s}
-button:hover{filter:brightness(1.035);transform:translateY(-1px)}
-button:focus-visible{outline:3px solid #a78ab0;outline-offset:3px}
-button.secondary{background:#eee7ef;color:#625269;border:1px solid #dcd0df;box-shadow:none}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.dialog{margin-top:13px;min-height:76px;padding:14px 16px;background:#f5eff3;border:1px solid #e5d9e2;border-radius:13px;color:#5f5662;line-height:1.6}
-.dialog strong{color:#87623e}
-.mobile{display:none;grid-template-columns:repeat(3,48px);gap:6px;justify-content:center;margin-top:14px}
-.mobile button{padding:10px 0;font-size:18px;background:#e9e1ed;color:#625269;box-shadow:none;border:1px solid #d8cbdc}
-.mobile button:nth-child(1){grid-column:2}
-.mobile button:nth-child(2){grid-column:1;grid-row:2}
-.mobile button:nth-child(3){grid-column:2;grid-row:2}
-.mobile button:nth-child(4){grid-column:3;grid-row:2}
-.overlay{position:fixed;inset:0;background:#514653a8;backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;z-index:5}
-.modal{max-width:580px;background:#fffaf3;border:1px solid #e5d5c7;border-radius:22px;padding:30px;text-align:center;box-shadow:0 22px 70px #34253630}
-.modal h2{font:36px Georgia,serif;margin:10px 0;color:#735b76}
-.modal p{color:#6f6570;line-height:1.7}
-.modal .small{font-size:13px;color:#928894}
-.hidden{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side h2{grid-column:1/-1}.mobile{display:grid}}
-@media(max-width:540px){header{font-size:10px}.side{display:block}.gamebox{padding:9px}.hero p{font-size:14px}.modal{padding:24px 20px}.modal h2{font-size:30px}}
-</style>
-</head>
-<body>
-<header><span>✦ ТЕАТРАЛЬНА ПРИГОДА</span><span>ГРА-ДЕТЕКТИВ · 1 ГРАВЕЦЬ</span></header>
-<main>
-<section class="hero"><div class="eyebrow">ІНТЕРАКТИВНА ІСТОРІЯ</div><h1>Таємниця зачиненого театру</h1><p>Досліди старий театр, знайди зниклу акторку та відкрий секрет останньої вистави.</p></section>
-<div class="layout">
-<section class="gamebox">
-<canvas id="world" width="960" height="540" aria-label="Ігрове поле"></canvas>
-<div class="hud"><span class="pill">📍 <b id="place">Фоє</b></span><span class="pill">🎒 Знайдено: <b id="count">0/4</b></span><span class="pill">⭐ Підказки: <b id="clues">0</b></span></div>
-<div class="dialog" id="dialog"><strong>Директор театру:</strong> «Нарешті ти прийшов! Акторка Марта зникла, а двері сцени замкнені. Допоможи нам!»</div>
-<div class="actions"><button id="interact">Взаємодіяти (E)</button><button class="secondary" id="restart">Почати спочатку</button></div>
-<div class="mobile" aria-label="Керування для сенсорного екрана"><button data-dir="up">▲</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
-</section>
-<aside class="side"><h2>Щоденник слідчого</h2><div><p id="objective">Завдання: оглянь фоє та поговори з директором.</p><div class="quest active" id="q1">○ Знайти загублений ключ</div><div class="quest" id="q2">○ Зібрати 4 докази</div><div class="quest" id="q3">○ Відкрити двері сцени</div><div class="quest" id="q4">○ Знайти Марту</div></div><div><p><b style="color:var(--gold)">Керування</b></p><ul><li>WASD або стрілки — рух</li><li>E або кнопка — взаємодія</li><li>Підійди до людей і предметів</li><li>Досліджуй двері та проходи</li></ul><p style="font-size:12px">Порада: уважно читай репліки персонажів — у них приховані підказки.</p></div></aside>
-</div>
-</main>
-<div class="overlay" id="intro"><div class="modal"><div class="eyebrow">ЗАВІСА ПІДНІМАЄТЬСЯ</div><h2>Таємниця зачиненого театру</h2><p>У театрі «Оріон» зникла головна акторка Марта. До прем’єри залишилася година, а хтось замкнув сцену зсередини. Ти — молодий помічник режисера. Досліди приміщення, поговори з працівниками та розкрий таємницю.</p><p><b>Керуй персонажем</b> клавішами WASD або стрілками. Підійди до предмета чи людини та натисни E.</p><button id="start">Почати пригоду →</button><p class="small">Гра зберігає прогрес лише під час відкритої сторінки.</p></div></div>
-<div class="overlay hidden" id="ending"><div class="modal"><div class="eyebrow">ФІНАЛЬНА СЦЕНА</div><h2>Таємницю розкрито!</h2><p id="endingText">Марта знайдена!</p><button id="again">Зіграти ще раз</button></div></div>
+:root{--ink:#29343a;--muted:#68777a;--paper:#f5f1e8;--card:#fffdf8;--line:#ded8ca;--accent:#b7794b;--green:#78938a;--blue:#8ba9b5}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#e8eee8,#f5efe5 55%,#e8e8df);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}header{max-width:1150px;margin:auto;padding:20px;display:flex;justify-content:space-between;color:#66756f;font-size:11px;letter-spacing:.16em;font-weight:800}main{max-width:1150px;margin:auto;padding:12px 18px 36px}.hero{text-align:center;margin:10px 0 22px}.hero small{color:#a16f47;letter-spacing:.2em;font-weight:800}.hero h1{font:500 clamp(34px,5vw,54px)/1.1 Georgia,serif;color:#405b58;margin:8px}.hero p{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px}.game,.side{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 12px 30px #5b67521a}.canvashead{display:flex;justify-content:space-between;padding:2px 4px 10px;font-size:11px;color:#74817c;letter-spacing:.1em}canvas{width:100%;height:auto;display:block;border-radius:11px;border:1px solid #d7d7c9;background:#b8c8b4}.stats{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0}.stat{background:#eef1e9;border:1px solid #e0e5d9;padding:6px 10px;border-radius:20px;font-size:12px;color:#52645e}.dialog{background:#f2eee5;border:1px solid #e3dccf;border-radius:12px;padding:13px 15px;min-height:78px;color:#4d5b58}.dialog b{color:#a16f47}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:10px;padding:10px 15px;background:#78938a;color:white;font-weight:750;cursor:pointer}button:hover{filter:brightness(1.06)}button.alt{background:#eee8dd;color:#5c625c;border:1px solid #ded6c8}.side h2{font:25px Georgia,serif;color:#526c65;margin:3px 0 10px}.side p,.side li{font-size:13px;color:#697672;line-height:1.6}.task{background:#f1f0e8;padding:9px 11px;border-radius:9px;margin:7px 0;font-size:13px;color:#5b6962}.task.done{background:#e8f0e8;color:#526e59}.mobile{display:none;grid-template-columns:repeat(3,46px);gap:5px;justify-content:center;margin-top:10px}.mobile button{padding:8px;background:#e8eee8;color:#51675e}.mobile button:first-child{grid-column:2}.mobile button:nth-child(2){grid-column:1;grid-row:2}.mobile button:nth-child(3){grid-column:2;grid-row:2}.mobile button:nth-child(4){grid-column:3;grid-row:2}.overlay{position:fixed;inset:0;background:#27363199;display:grid;place-items:center;padding:20px;z-index:4}.modal{max-width:550px;background:#fffdf8;border-radius:20px;border:1px solid #e2d7c6;padding:30px;text-align:center;box-shadow:0 20px 70px #19251f44}.modal h2{font:34px Georgia,serif;color:#526c65;margin:8px}.modal p{color:#687570;line-height:1.7}.hidden{display:none!important}@media(max-width:820px){.layout{grid-template-columns:1fr}.mobile{display:grid}}@media(max-width:520px){header{font-size:9px}.game{padding:8px}.side{padding:12px}}
+</style></head><body>
+<header><span>✦ ІНТЕРАКТИВНА ПРИГОДА</span><span>ЩОДЕННИК ДОСЛІДНИКА · №07</span></header>
+<main><section class="hero"><small>МІСТО, ЯКЕ ПАМ’ЯТАЄ ВСЕ</small><h1>Таємниця старого міста</h1><p>Досліджуй вулички, знайомся з мешканцями та віднови історію зниклого годинникаря.</p></section>
+<div class="layout"><section class="game"><div class="canvashead"><span id="place">ЦЕНТРАЛЬНА ПЛОЩА</span><span>ДЕНЬ 01 · 10:24</span></div><canvas id="world" width="900" height="540"></canvas><div class="stats"><span class="stat">📍 <b id="loc">Площа</b></span><span class="stat">🧩 Знахідки: <b id="count">0/4</b></span><span class="stat">📖 Нотатки: <b id="notes">0</b></span></div><div class="dialog" id="dialog"><b>Міська архіварка:</b> «Понад двадцять років тому годинникар пан Северин зник, залишивши місту чотири дивні листи. Кажуть, вони ведуть до його майстерні».</div><div class="actions"><button id="act">Взаємодіяти · E</button><button class="alt" id="restart">Почати спочатку</button></div><div class="mobile"><button data-d="up">▲</button><button data-d="left">◀</button><button data-d="down">▼</button><button data-d="right">▶</button></div></section>
+<aside class="side"><h2>Польовий щоденник</h2><p id="goal">Завдання: поговори з архіваркою та оглянь площу.</p><div id="tasks"><div class="task" id="t1">○ Поговорити з архіваркою</div><div class="task" id="t2">○ Знайти чотири листи</div><div class="task" id="t3">○ Відкрити майстерню</div><div class="task" id="t4">○ Дізнатися правду</div></div><p><b>Керування</b></p><ul><li>WASD або стрілки — рух</li><li>E — поговорити / оглянути</li><li>Підійди ближче до людей і предметів</li><li>Двері між районами позначені арками</li></ul></aside></div></main>
+<div class="overlay" id="intro"><div class="modal"><small style="color:#a16f47;letter-spacing:.18em">НОВА СПРАВА</small><h2>Таємниця старого міста</h2><p>Ти приїхав до невеликого міста Вересень, щоб описати його історію для місцевої газети. Та архіварка розповідає про загадкове зникнення годинникаря Северина. Його майстерня досі замкнена, а чотири листи розкидані містом.</p><p>Досліджуй квартали, збирай свідчення й виріши, чи варто відкривати давню таємницю.</p><button id="start">Розпочати дослідження →</button></div></div>
+<div class="overlay hidden" id="ending"><div class="modal"><small style="color:#a16f47;letter-spacing:.18em">СПРАВУ ЗАВЕРШЕНО</small><h2>Історія отримала продовження</h2><p id="endtext"></p><button id="again">Зіграти ще раз</button></div></div>
 <script>
 (()=>{
-const c=document.getElementById('world'),ctx=c.getContext('2d'),W=960,H=540;
-const ui={dialog:document.getElementById('dialog'),place:document.getElementById('place'),count:document.getElementById('count'),clues:document.getElementById('clues'),objective:document.getElementById('objective')};
-let room='foyer',player={x:470,y:390,r:16,speed:3.1},keys={},items=[],got=new Set(),clues=0,doorOpen=false,finished=false,near=null,frame=0;
-const rooms={
-foyer:{name:'Фоє',floor:'#dfd2c8',wall:'#b99eaa',title:'ФОЄ ТЕАТРУ',objects:[
-{x:190,y:180,w:100,h:60,type:'desk',label:'Стійка адміністратора'},
-{x:760,y:180,w:90,h:65,type:'plant',label:'Велика пальма'},
-{x:480,y:120,w:90,h:50,type:'door',label:'Двері до коридору',to:'hall'},
-{x:250,y:330,w:28,h:28,type:'person',label:'Директор',talk:'Директор: «Марта мала зустрітися зі мною перед виставою. Я знайшов біля її гримерки старий ключ. Він міг упасти за кулісами…»'},
-{x:700,y:370,w:25,h:25,type:'item',id:'ticket',label:'Зім’ятий квиток',talk:'На квитку написано: «Не йди за світлом. Шукай там, де зберігають голоси».',take:true}
+const c=document.getElementById('world'),g=c.getContext('2d'),W=900,H=540;
+let zone='square',p={x:450,y:430},keys={},found=new Set(),talked=false,workshop=false,near=null,done=false,tick=0;
+const zones={
+square:{name:'Центральна площа',floor:'#b8c8b4',wall:'#8ca899',objects:[
+{x:210,y:180,type:'building',label:'Міська ратуша'},
+{x:450,y:160,type:'person',label:'Архіварка',text:'Архіварка: «Северин ремонтував годинники на старій вулиці. Перед зникненням він часто бував біля книгарні. Ось копія першого листа — він був у міському архіві».',id:'letter1'},
+{x:700,y:340,type:'item',label:'Лист №1',id:'letter1',text:'«Час не зникає. Він ховається там, де історії чекають на читача».',take:true},
+{x:450,y:80,type:'gate',label:'Вулиця книгарень',to:'book'}
 ]},
-hall:{name:'Коридор',floor:'#d5dce0',wall:'#a7b7c0',title:'ЗАКУЛІСНИЙ КОРИДОР',objects:[
-{x:480,y:100,w:100,h:48,type:'door',label:'Повернутися у фоє',to:'foyer'},
-{x:190,y:240,w:80,h:45,type:'door',label:'Гримерка',to:'dressing'},
-{x:760,y:240,w:80,h:45,type:'door',label:'Сцена',to:'stage'},
-{x:475,y:340,w:28,h:28,type:'person',label:'Освітлювач',talk:'Освітлювач: «Я бачив, як хтось ішов до старої костюмерної. І ще: Марта завжди залишала нотатки біля дзеркала».',once:'light'},
-{x:700,y:420,w:26,h:26,type:'item',id:'feather',label:'Синє перо',talk:'Синє перо з костюма головного персонажа. Воно пахне димом.',take:true}
+book:{name:'Вулиця книгарень',floor:'#c8bca8',wall:'#9eaa9a',objects:[
+{x:450,y:90,type:'gate',label:'Повернутися на площу',to:'square'},
+{x:220,y:240,type:'building',label:'Стара книгарня'},
+{x:240,y:320,type:'person',label:'Книгар',text:'Книгар: «Северин залишив у мене книжку з дивною закладкою. Він казав: наступна підказка там, де місто слухає воду».',once:'book'},
+{x:720,y:350,type:'item',label:'Лист №2',id:'letter2',text:'«Запитай річку, що вона бачила вночі».',take:true},
+{x:730,y:140,type:'gate',label:'Набережна',to:'river'}
 ]},
-dressing:{name:'Гримерка',floor:'#e7d6d7',wall:'#c7a6ad',title:'ГРИМЕРКА МАРТИ',objects:[
-{x:480,y:100,w:100,h:48,type:'door',label:'Вийти в коридор',to:'hall'},
-{x:250,y:240,w:100,h:55,type:'desk',label:'Туалетний столик'},
-{x:740,y:260,w:28,h:28,type:'item',id:'note',label:'Записка за дзеркалом',talk:'Записка Марти: «Якщо мене шукають, нехай згадають нашу першу виставу. Відповідь там, де час зупинився».',take:true},
-{x:250,y:390,w:28,h:28,type:'item',id:'key',label:'Старий латунний ключ',talk:'Ти знайшов ключ із биркою «Костюмерна».',take:true}
+river:{name:'Набережна',floor:'#b7c9c8',wall:'#829f9e',objects:[
+{x:450,y:90,type:'gate',label:'До книгарні',to:'book'},
+{x:200,y:250,type:'water',label:'Стара пристань'},
+{x:220,y:330,type:'person',label:'Рибалка',text:'Рибалка: «Одного ранку Северин передав мені конверт. Сказав віддати тому, хто збереже місту його спогади».',once:'fisher'},
+{x:700,y:350,type:'item',label:'Лист №3',id:'letter3',text:'«У кожного міста є серце. Моє — під дахом, де дзвонять дзвони».',take:true},
+{x:730,y:140,type:'gate',label:'Стара дзвіниця',to:'tower'}
 ]},
-stage:{name:'Сцена',floor:'#ead4d2',wall:'#bf9295',title:'ГОЛОВНА СЦЕНА',objects:[
-{x:480,y:100,w:100,h:48,type:'door',label:'Повернутися в коридор',to:'hall'},
-{x:780,y:100,w:100,h:48,type:'door',label:'Таємна костюмерна',to:'costume'},
-{x:220,y:250,w:95,h:65,type:'curtain',label:'Важка завіса'},
-{x:740,y:250,w:95,h:65,type:'curtain',label:'Бічна завіса'},
-{x:480,y:360,w:28,h:28,type:'item',id:'watch',label:'Зупинений кишеньковий годинник',talk:'Годинник зупинився на 7:15 — час першої вистави Марти. На кришці вигравірувано: «Костюмерна».',take:true},
-{x:730,y:420,w:28,h:28,type:'person',label:'Суфлер',talk:'Суфлер: «Марта не зникла через небезпеку. Вона хотіла, щоб хтось знайшов її таємну виставу. Але без ключа туди не потрапити».',once:'prompter'}
+tower:{name:'Стара дзвіниця',floor:'#c9c4ad',wall:'#9e967f',objects:[
+{x:450,y:90,type:'gate',label:'На набережну',to:'river'},
+{x:450,y:230,type:'building',label:'Дзвіниця'},
+{x:470,y:350,type:'item',label:'Лист №4',id:'letter4',text:'«Майстерня відчиниться, коли ти зрозумієш: я не тікав. Я беріг те, що місто забуло».',take:true},
+{x:730,y:140,type:'gate',label:'Майстерня Северина',to:'work'}
 ]},
-costume:{name:'Костюмерна',floor:'#e5dfc9',wall:'#b6aa83',title:'СТАРА КОСТЮМЕРНА',objects:[
-{x:480,y:100,w:100,h:48,type:'door',label:'Вийти на сцену',to:'stage'},
-{x:260,y:260,w:28,h:28,type:'person',label:'Марта',talk:'Марта: «Ти мене знайшов! Я готувала сюрприз — таємну виставу для всіх працівників. Я сховалася тут, щоб перевірити, чи театр ще вміє дивувати. Допоможеш мені повернутися на сцену?»',once:'marta'}
+work:{name:'Майстерня',floor:'#c5b9a6',wall:'#91877b',objects:[
+{x:450,y:90,type:'gate',label:'До дзвіниці',to:'tower'},
+{x:450,y:250,type:'person',label:'Северин',text:'Северин: «Ти знайшов мої листи. Я не зник — я поїхав відновлювати старі міські годинники в інших містах. Тут я залишив креслення годинника, який мав стати подарунком Вересню. Я хотів, щоб хтось знову зацікавився історією цього місця».',once:'truth'}
 ]}
 };
-function say(html){ui.dialog.innerHTML=html}
-function loadRoom(name){room=name;player.x=480;player.y=445;near=null;ui.place.textContent=rooms[room].name;say('<strong>'+rooms[room].title+':</strong> Ти увійшов до нової локації. Оглянь усе навколо.')}
+function say(s){document.getElementById('dialog').innerHTML=s}
+function update(){document.getElementById('count').textContent=found.size+'/4';document.getElementById('notes').textContent=Number(talked)+found.size;[['t1',talked,'Поговорити з архіваркою'],['t2',found.size===4,'Знайти чотири листи'],['t3',workshop,'Відкрити майстерню'],['t4',done,'Дізнатися правду']].forEach(([id,v,t])=>{let e=document.getElementById(id);e.className='task'+(v?' done':'');e.textContent=(v?'✓ ':'○ ')+t});document.getElementById('goal').textContent=done?'Завдання виконано. Ти відновив історію Северина.':found.size===4?'Усі листи зібрано. Відвідай стару дзвіницю та знайди майстерню.':'Досліджуй місто й шукай листи ('+found.size+'/4).'}
+function enter(z){zone=z;p={x:450,y:440};near=null;document.getElementById('loc').textContent=zones[z].name;document.getElementById('place').textContent=zones[z].name.toUpperCase();say('<b>'+zones[z].name+':</b> Новий район міста. Оглянься навколо.')}
 function draw(){
-const r=rooms[room];ctx.fillStyle=r.floor;ctx.fillRect(0,0,W,H);
-ctx.fillStyle=r.wall;ctx.fillRect(0,0,W,70);ctx.fillRect(0,0,24,H);ctx.fillRect(W-24,0,24,H);ctx.fillRect(0,H-24,W,24);
-for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#ffffff40':'#806b5b0a';ctx.fillRect(30+i*94,75,2,440)}
-ctx.textAlign='center';ctx.fillStyle='#fff9ef';ctx.font='bold 20px Georgia';ctx.fillText(r.title,W/2,43);
-ctx.fillStyle='#ffffff70';ctx.fillRect(420,70,120,10);
-near=null;let best=60;
-for(const o of r.objects){
-const d=Math.hypot(player.x-o.x,player.y-o.y);if(d<best){best=d;near=o}
-if(o.type==='door'){ctx.fillStyle=(o.to==='stage'&&!doorOpen)?'#6c2736':'#704d50';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#f4e2bd';ctx.lineWidth=4;ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#f8e6c7';ctx.beginPath();ctx.arc(o.x+o.w/2-13,o.y,4,0,7);ctx.fill();if(o.to==='stage'&&!doorOpen){ctx.fillStyle='#fffaf0';ctx.font='12px system-ui';ctx.fillText('ЗАМКНЕНО',o.x,o.y+5)}}
-else if(o.type==='desk'){ctx.fillStyle='#98785f';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.fillStyle='#d9bd92';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,8)}
-else if(o.type==='plant'){ctx.fillStyle='#98785f';ctx.fillRect(o.x-10,o.y,20,32);ctx.fillStyle='#789b7a';for(let k=0;k<6;k++){ctx.beginPath();ctx.ellipse(o.x+Math.cos(k)*20,o.y-12+Math.sin(k)*13,14,8,k,0,7);ctx.fill()}}
-else if(o.type==='curtain'){ctx.fillStyle='#bd8990';ctx.fillRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h);ctx.strokeStyle='#f3dfb7';ctx.strokeRect(o.x-o.w/2,o.y-o.h/2,o.w,o.h)}
-else if(o.type==='person'){ctx.fillStyle='#e4bd98';ctx.beginPath();ctx.arc(o.x,o.y-13,10,0,7);ctx.fill();ctx.fillStyle=o.label==='Марта'?'#a68ab2':'#819aa8';ctx.fillRect(o.x-11,o.y-3,22,27);ctx.fillStyle='#554a53';ctx.font='13px system-ui';ctx.fillText(o.label,o.x,o.y+39)}
-else if(o.type==='item'&&!got.has(o.id)){ctx.fillStyle=o.id==='key'?'#d5ae62':o.id==='feather'?'#83a9bc':'#c8a88a';ctx.beginPath();ctx.arc(o.x,o.y,12+Math.sin(frame/10)*2,0,7);ctx.fill();ctx.fillStyle='#594c50';ctx.font='bold 13px system-ui';ctx.fillText(o.id==='key'?'⚿':o.id==='feather'?'✦':o.id==='watch'?'◷':'✉',o.x,o.y+5)}
+const z=zones[zone];g.fillStyle=z.floor;g.fillRect(0,0,W,H);
+g.fillStyle=z.wall;g.fillRect(0,0,W,68);g.fillRect(0,0,24,H);g.fillRect(876,0,24,H);g.fillRect(0,516,W,24);
+g.fillStyle='#ffffff20';for(let i=0;i<8;i++)g.fillRect(30+i*115,80,2,420);
+g.fillStyle='#f2ead9';g.font='bold 18px Georgia';g.textAlign='center';g.fillText(z.name.toUpperCase(),450,42);
+near=null;let min=56;
+for(const o of z.objects){let d=Math.hypot(p.x-o.x,p.y-o.y);if(d<min){min=d;near=o}
+if(o.type==='gate'){g.fillStyle='#786d5e';g.fillRect(o.x-48,o.y-25,96,52);g.strokeStyle='#f1dfbf';g.lineWidth=4;g.strokeRect(o.x-48,o.y-25,96,52);g.fillStyle='#fff7e7';g.font='12px system-ui';g.fillText('ПРОХІД',o.x,o.y+5)}
+if(o.type==='building'){g.fillStyle='#a77f63';g.fillRect(o.x-65,o.y-40,130,80);g.fillStyle='#ead8b9';g.fillRect(o.x-15,o.y-20,30,60);g.fillStyle='#e8d4a8';g.beginPath();g.moveTo(o.x-75,o.y-40);g.lineTo(o.x,o.y-90);g.lineTo(o.x+75,o.y-40);g.fill()}
+if(o.type==='water'){g.fillStyle='#83aeb4';g.fillRect(o.x-65,o.y-20,130,45);g.strokeStyle='#e5f0e9';for(let i=0;i<3;i++){g.beginPath();g.moveTo(o.x-50,o.y-10+i*12);g.lineTo(o.x+50,o.y-10+i*12);g.stroke()}}
+if(o.type==='person'){g.fillStyle='#e8c49c';g.beginPath();g.arc(o.x,o.y-14,11,0,7);g.fill();g.fillStyle=o.label==='Северин'?'#8b7760':'#667f78';g.fillRect(o.x-12,o.y-2,24,30);g.fillStyle='#34423e';g.font='13px system-ui';g.fillText(o.label,o.x,o.y+43)}
+if(o.type==='item'&&!found.has(o.id)){g.fillStyle='#d6a75e';g.save();g.translate(o.x,o.y);g.rotate(Math.sin(tick/12)*.12);g.fillRect(-12,-15,24,30);g.fillStyle='#fff0cc';g.fillRect(-7,-9,14,2);g.fillRect(-7,-3,14,2);g.restore()}
 }
-ctx.fillStyle='#8d7c75';ctx.beginPath();ctx.ellipse(player.x,player.y+14,14,6,0,0,7);ctx.fill();
-ctx.fillStyle='#e8c6a6';ctx.beginPath();ctx.arc(player.x,player.y-7,10,0,7);ctx.fill();
-ctx.fillStyle='#7d9da5';ctx.fillRect(player.x-10,player.y+3,20,21);
-ctx.fillStyle='#f7eee1';ctx.fillRect(player.x-9,player.y+21,7,9);ctx.fillRect(player.x+2,player.y+21,7,9);
-if(near){ctx.fillStyle='#5d4e57';ctx.font='bold 16px system-ui';ctx.fillText('E · '+near.label,player.x,player.y-34)}
-frame++;requestAnimationFrame(draw)
-}
-function interact(){
-if(!near)return;
-const o=near;
-if(o.type==='door'){
-if(o.to==='stage'&&!doorOpen){if(!got.has('key')){say('<strong>Двері замкнені.</strong> Потрібен старий ключ. Шукай його в гримерці.');return}doorOpen=true;say('<strong>Клац!</strong> Ключ повернувся в замку. Двері сцени відчинилися.')}
-loadRoom(o.to);return
-}
-if(o.type==='item'){
-if(o.take&&!got.has(o.id)){got.add(o.id);clues++;ui.count.textContent=got.size+'/4';ui.clues.textContent=clues;say('<strong>Знайдено доказ!</strong> '+o.talk);updateQuests()}else say('<strong>'+o.label+':</strong> '+o.talk);return
-}
-if(o.type==='person'){
-if(o.once==='marta'&&got.size>=4){say('<strong>'+o.talk+'</strong>');finished=true;document.getElementById('endingText').textContent='Марта розповіла, що готувала таємну виставу-сюрприз. Ти зібрав докази, знайшов її та допоміг повернутися на сцену. Театр знову ожив!';document.getElementById('ending').classList.remove('hidden');return}
-if(o.once==='marta'&&got.size<4){say('<strong>Марта:</strong> «Ти майже розкрив таємницю! Збери всі чотири докази, щоб зрозуміти, що сталося»');return}
-say('<strong>'+o.talk+'</strong>');if(o.once&&!got.has(o.once)){got.add(o.once);clues++;ui.clues.textContent=clues}return
-}
-say('<strong>'+o.label+':</strong> Тут поки нічого важливого.')
-}
-function updateQuests(){
-const all=got.size>=4;
-document.getElementById('q1').className='quest '+(got.has('key')?'done':'active');document.getElementById('q1').textContent=(got.has('key')?'✓':'○')+' Знайти загублений ключ';
-document.getElementById('q2').className='quest '+(all?'done':'active');document.getElementById('q2').textContent=(all?'✓':'○')+' Зібрати 4 докази';
-document.getElementById('q3').className='quest '+(doorOpen?'done':'');document.getElementById('q3').textContent=(doorOpen?'✓':'○')+' Відкрити двері сцени';
-document.getElementById('q4').className='quest '+(finished?'done':'');document.getElementById('q4').textContent=(finished?'✓':'○')+' Знайти Марту';
-ui.objective.textContent=all?'Завдання: пройди на сцену та знайди Марту.':'Завдання: досліджуй театр і збери докази ('+got.size+'/4).'
-}
-function reset(){room='foyer';player={x:470,y:390,r:16,speed:3.1};keys={};got=new Set();clues=0;doorOpen=false;finished=false;ui.count.textContent='0/4';ui.clues.textContent='0';ui.place.textContent='Фоє';updateQuests();say('<strong>Директор театру:</strong> «Нарешті ти прийшов! Акторка Марта зникла. Допоможи нам!»');document.getElementById('ending').classList.add('hidden');document.getElementById('intro').classList.remove('hidden')}
-function step(){
-let dx=0,dy=0;if(keys.ArrowUp||keys.w)dy--;if(keys.ArrowDown||keys.s)dy++;if(keys.ArrowLeft||keys.a)dx--;if(keys.ArrowRight||keys.d)dx++;
-if(dx||dy){let l=Math.hypot(dx,dy);player.x+=dx/l*player.speed;player.y+=dy/l*player.speed;player.x=Math.max(42,Math.min(W-42,player.x));player.y=Math.max(100,Math.min(H-42,player.y))}
-requestAnimationFrame(step)
-}
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;if(e.key.toLowerCase()==='e')interact()});
-window.addEventListener('keyup',e=>keys[e.key]=false);
-document.querySelectorAll('[data-dir]').forEach(b=>{const dir=b.dataset.dir, map={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};b.addEventListener('pointerdown',e=>{e.preventDefault();keys[map[dir]]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[map[dir]]=false))});
-document.getElementById('interact').onclick=interact;document.getElementById('restart').onclick=reset;document.getElementById('again').onclick=reset;document.getElementById('start').onclick=()=>document.getElementById('intro').classList.add('hidden');
-updateQuests();draw();step();
+g.fillStyle='#6b594b';g.beginPath();g.ellipse(p.x,p.y+13,13,6,0,0,7);g.fill();g.fillStyle='#e5bd98';g.beginPath();g.arc(p.x,p.y-7,10,0,7);g.fill();g.fillStyle='#557d80';g.fillRect(p.x-10,p.y+3,20,22);g.fillStyle='#f1e7d7';g.fillRect(p.x-9,p.y+23,7,8);g.fillRect(p.x+2,p.y+23,7,8);
+if(near){g.fillStyle='#34443e';g.font='bold 15px system-ui';g.fillText('E · '+near.label,p.x,p.y-34)}tick++;requestAnimationFrame(draw)}
+function interact(){if(!near)return;let o=near;if(o.type==='gate'){if(o.to==='work'&&found.size<4){say('<b>Майстерня замкнена.</b> На дверях чотири порожні пази. Збери всі листи.');return}if(o.to==='work')workshop=true;enter(o.to);update();return}
+if(o.type==='item'&&o.take){if(!found.has(o.id)){found.add(o.id);say('<b>Знайдено лист!</b> '+o.text);update()}else say('<b>Лист:</b> '+o.text);return}
+if(o.type==='person'){say('<b>'+o.text+'</b>');if(o.label==='Архіварка')talked=true;if(o.once==='truth'){done=true;document.getElementById('endtext').textContent='Северин не був зниклим безвісти — він мандрував і відновлював годинники. Ти знайшов його креслення та повернув місту забуту історію. Тепер Вересень має шанс знову ожити.';document.getElementById('ending').classList.remove('hidden')}update();return}
+say('<b>'+o.label+':</b> Тиха частина старого міста. Тут варто придивитися уважніше.')}
+function reset(){zone='square';p={x:450,y:430};found=new Set();talked=false;workshop=false;done=false;document.getElementById('intro').classList.remove('hidden');document.getElementById('ending').classList.add('hidden');document.getElementById('loc').textContent='Площа';document.getElementById('place').textContent='ЦЕНТРАЛЬНА ПЛОЩА';say('<b>Міська архіварка:</b> «Понад двадцять років тому годинникар пан Северин зник...»');update()}
+function movement(){let dx=0,dy=0;if(keys.ArrowUp||keys.w)dy--;if(keys.ArrowDown||keys.s)dy++;if(keys.ArrowLeft||keys.a)dx--;if(keys.ArrowRight||keys.d)dx++;if(dx||dy){let n=Math.hypot(dx,dy);p.x=Math.max(42,Math.min(858,p.x+dx/n*2.9));p.y=Math.max(105,Math.min(485,p.y+dy/n*2.9))}requestAnimationFrame(movement)}
+addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key.toLowerCase()==='e')interact()});addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('[data-d]').forEach(b=>{let m={up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight'};b.onpointerdown=e=>{e.preventDefault();keys[m[b.dataset.d]]=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[m[b.dataset.d]]=false))});
+document.getElementById('act').onclick=interact;document.getElementById('restart').onclick=reset;document.getElementById('again').onclick=reset;document.getElementById('start').onclick=()=>document.getElementById('intro').classList.add('hidden');update();draw();movement();
 })();
-</script>
-</body></html>
+</script></body></html>
